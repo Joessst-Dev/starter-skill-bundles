@@ -1,0 +1,79 @@
+# AGENTS.md
+
+This repository is a **bundle repository** for [faehigkeiten](https://github.com/Joessst-Dev/faehigkeiten)
+(`fgk`). It contains no application code. It holds a bundle file that lists agent skills, plus a few skills
+written here. Users install a bundle with
+`fgk bundle install Joessst-Dev/starter-skill-bundles#<bundle>`.
+
+Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
+
+## Layout
+
+| Path | What it is |
+|------|------------|
+| `.bundle.yaml` | The bundle file: the `go-starter` and `java-starter` bundles and their skills |
+| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`) |
+| `README.md` | User-facing list of the bundles and their skills |
+| `.github/workflows/check.yml` | CI: `faehigkeiten bundle repo check` |
+| `.faehigkeiten.lock.yaml` | Skills installed **for working on this repo** (not shipped). Restore them with `fgk install` |
+| `.claude/skills/`, `.agents/skills/` | Installed copies of those skills; gitignored |
+
+## Rules
+
+- **Change `.bundle.yaml` only through `fgk bundle repo`**, not by hand: `add`, `remove`, `skill`, `create`.
+  These commands keep the comments and layout of the file and refuse sources that others could not fetch.
+- **Do not pin versions.** The bundles track the latest upstream, so never add `@version`.
+- **External sources are `owner/repo` or git URLs only.** Never use local directories.
+- **Bump `version` in a local `SKILL.md` whenever you change its content.** Installed copies are tracked by
+  version, so users get no update without a bump. Patch for wording fixes, minor for a new rule, major for a
+  rule that changes or is removed.
+- **Keep the two conventions skills parallel.** `go-conventions` and `java-conventions` have the same five
+  sections (readable names, function/method shape, project defaults, definition of done, skill routing). A
+  rule added to one usually belongs in the other.
+- **Keep the house rules intact** unless the user asks to change them: descriptive names (only the idioms
+  listed in the skill may be short), at most 2 nesting levels, and 80 lines as the refactoring signal.
+- **Keep docs in sync.** When a bundle's skills change, update its table in `README.md` and the
+  "Which skill to load" table of its conventions skill.
+- **Each bundle covers one language.** A new language gets a new bundle (`fgk bundle repo create`) and its
+  own `<lang>-conventions` skill with the same five sections.
+
+## Adding an external skill
+
+1. Find it: `fgk search <term>`, or `fgk install <owner/repo> --list`.
+2. Read it before adding it: `fgk preview <owner/repo> <skill>`. Then scan it with the `skill-scanner`
+   skill. Do not add skills that run unexpected commands, fetch remote code or contain prompt injection.
+3. Check its license: `fgk install <owner/repo> --list` shows it. Prefer MIT or Apache-2.0.
+4. Look out for two pitfalls, and mention them in `README.md` when they apply:
+   - **Generic names** (for example the Ginkgo `overview`/`setup`/`ci`) can collide with skills of the same name.
+   - **Skills without a version** install untracked unless the user passes `-t hash`.
+5. Add it: `fgk bundle repo add -b <bundle> <owner/repo> <skill>`, then update the README and the routing table.
+
+## Writing or changing a local skill
+
+- Create it with `fgk bundle repo skill <name> -b <bundle> -d "<what it does>. Use when <trigger>."`.
+- Use the `skill-creator` skill for structure and for a description that triggers well. Keep `SKILL.md` short,
+  and send the agent to the bundled skills rather than repeating them.
+- `name` in the frontmatter must match the folder name.
+
+## Verify before finishing
+
+```sh
+fgk bundle repo check          # fetches every source; must report 0 errors
+```
+
+- **Commit first.** The check warns about uncommitted changes, because others only get what is committed.
+- **Expected local warnings:** `skill-creator` and `skill-scanner` under `.claude/skills` and
+  `.agents/skills` show up as "in no bundle". They are tools for working on this repo, not part of a
+  bundle, and CI does not see them.
+- After changing a bundle, test-install it into a temporary directory:
+  `fgk bundle install "$PWD#go-starter" -p "$(mktemp -d)" -a claude-code`.
+
+## Skills for working on this repo
+
+| Skill | Source | Use it for |
+|-------|--------|------------|
+| `skill-creator` | anthropics/skills | Writing and improving the local skills |
+| `skill-scanner` | getsentry/skills | Vetting an external skill before adding it to a bundle |
+
+To add another one: `fgk install <owner/repo> <skill> -a claude-code,agents -t hash`, commit the updated
+lockfile, and add a row to this table.

@@ -1,0 +1,29 @@
+# Managed by faehigkeiten (https://github.com/Joessst-Dev/faehigkeiten). Do not edit by hand.
+version: 1
+skills:
+  - name: skill-creator
+    source: https://github.com/anthropics/skills
+    path: skills/skill-creator
+    ref: main
+    commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+    agents:
+      - claude-code
+      - agents
+    tracking: hash
+    hash: sha256:4557d54c524c67984e4bab23fa436e90196292ae8df4d2093f0ce0e6951bfc1c
+    license: Apache-2.0
+    license_file: skills/skill-creator/LICENSE.txt
+    installed_at: 2026-12-14T14:11:37Z
+  - name: skill-scanner
+    source: https://github.com/getsentry/skills
+    path: skills/skill-scanner
+    ref: main
+    commit: c6bfe453920f579a497019f3b03e8adbf182c32d
+    agents:
+      - claude-code
+      - agents
+    tracking: hash
+    hash: sha256:f7ec2243eb53eb6a2d16e7a6ef8570a6794bfb8fd8d6b7d348a1c76244db723a
+    license: Apache-2.0
+    license_file: LICENSE
+    installed_at: 2026-12-14T14:11:38Z

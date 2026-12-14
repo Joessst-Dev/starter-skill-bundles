@@ -70,6 +70,10 @@ fgk bundle repo create python-starter -d "Starter skills for Python"      # add 
 fgk bundle repo check                                                     # check it as others will read it
 ```
 
+Agents working on this repo follow [`AGENTS.md`](AGENTS.md); Claude Code reads it through `CLAUDE.md`. Two skills
+help with that work but are not part of any bundle: `skill-creator` and `skill-scanner`. Run `fgk install` once
+after cloning to restore them from `.faehigkeiten.lock.yaml`.
+
 CI runs `faehigkeiten bundle repo check` on every push and pull request, so a skill that disappears or
 moves upstream is noticed.
 
