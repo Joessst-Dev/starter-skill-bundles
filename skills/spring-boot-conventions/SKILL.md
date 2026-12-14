@@ -1,7 +1,7 @@
 ---
 name: spring-boot-conventions
 description: 'House conventions for Spring Boot 4 web applications: controller/service/repository layering, RFC 9457 ProblemDetail errors from one advice, validation, configuration, Spring Boot project defaults, the definition of done and which bundled skill to load. Builds on java-conventions. Use when writing, reviewing or testing Spring Boot controllers, services, repositories or configuration, or starting a new Spring Boot application.'
-version: 0.2.0
+version: 0.3.0
 ---
 
 # Spring Boot conventions
@@ -63,6 +63,7 @@ For a new project, or when one of these is missing:
 - Typed configuration: `@ConfigurationProperties` records with `@Validated`, never `@Value` spread through the code.
   Secrets come from the environment, never from committed `application*.properties`.
 - Persistence with PostgreSQL: install `spring-boot-postgres-starter` and follow `spring-boot-postgres-conventions`.
+- Messaging with Apache Kafka: install `spring-boot-kafka-starter` and follow `spring-boot-kafka-conventions`.
 - Logging through SLF4J with structured JSON logs in production (`logging.structured.format.console=ecs`).
 - Actuator with an allow-list (`management.endpoints.web.exposure.include=health,info,prometheus`, never `*`) and
   liveness/readiness probes (`management.endpoint.health.probes.enabled=true`).
@@ -89,6 +90,7 @@ so and say which check is still failing.
 |-------|-------|
 | Creating a new Spring Boot project | `create-spring-boot-java-project` |
 | Controllers, Spring Data, configuration, messaging, caching | `java-springboot` |
+| Kafka producers and listeners, Avro schemas, Schema Registry, Kafka Streams | `spring-boot-kafka-conventions` (bundle `spring-boot-kafka-starter`) |
 | Test slices, MockMvcTester, Testcontainers in Spring tests | `spring-boot-testing` |
 | Authentication, authorization, CSRF/CORS | `spring-security` |
 | Actuator, metrics, tracing, logs | `spring-observability` |

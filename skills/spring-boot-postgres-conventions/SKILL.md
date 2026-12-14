@@ -1,7 +1,7 @@
 ---
 name: spring-boot-postgres-conventions
 description: 'House conventions for PostgreSQL in Spring Boot 4 with Spring Data JPA and Flyway: repository and entity shape, transactions, error mapping, migrations, project defaults, the definition of done and which bundled skill to load. Builds on spring-boot-conventions. Use when writing, reviewing or testing entities, repositories, queries or Flyway migrations, or adding a database to a Spring Boot application.'
-version: 0.1.1
+version: 0.2.0
 ---
 
 # Spring Boot + PostgreSQL conventions
@@ -113,4 +113,5 @@ so and say which check is still failing.
 | Slow queries, `EXPLAIN`, missing indexes, locking, connection limits, row-level security | `supabase-postgres-best-practices` |
 | Repositories, `@Query`, projections and transactions in Spring | `java-springboot` |
 | Test slices and Testcontainers in Spring tests | `spring-boot-testing` |
+| Publishing events after a write: the transactional outbox, idempotent consumers | `spring-boot-kafka-conventions` (bundle `spring-boot-kafka-starter`) |
 | Everything else: controllers, errors, security, observability | see the routing table of `spring-boot-conventions` |
