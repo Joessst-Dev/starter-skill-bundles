@@ -108,3 +108,43 @@ bundles:
       - name: java-upgrade
         url: github/awesome-copilot
         path: skills/java-upgrade
+  - name: go-webapi-starter
+    description: Add-on to go-starter for HTTP APIs with Fiber v3
+    skills:
+      - name: fiber-conventions
+        path: skills/fiber-conventions
+      - name: golang-database
+        url: samber/cc-skills-golang
+        path: skills/golang-database
+      - name: golang-observability
+        url: samber/cc-skills-golang
+        path: skills/golang-observability
+      - name: golang-dependency-injection
+        url: samber/cc-skills-golang
+        path: skills/golang-dependency-injection
+  - name: spring-boot-starter
+    description: Add-on to java-starter for Spring Boot 4 applications
+    skills:
+      - name: spring-boot-conventions
+        path: skills/spring-boot-conventions
+      - name: java-springboot
+        url: github/awesome-copilot
+        path: skills/java-springboot
+      - name: create-spring-boot-java-project
+        url: github/awesome-copilot
+        path: skills/create-spring-boot-java-project
+      - name: spring-boot-testing
+        url: github/awesome-copilot
+        path: skills/spring-boot-testing
+      - name: spring-security
+        url: github/awesome-copilot
+        path: skills/spring-security
+      - name: spring-observability
+        url: github/awesome-copilot
+        path: skills/spring-observability
+      - name: java-hibernate-jpa
+        url: github/awesome-copilot
+        path: skills/java-hibernate-jpa
+      - name: spring-boot-4-migration
+        url: github/awesome-copilot
+        path: skills/spring-boot-4-migration

@@ -9,6 +9,10 @@ fgk supports.
 |--------|-----|
 | [`go-starter`](#go-starter) | Go services and CLIs |
 | [`java-starter`](#java-starter) | Plain Java projects with Maven or Gradle |
+| [`go-webapi-starter`](#go-webapi-starter) | Add-on to `go-starter`: HTTP APIs with Fiber v3 |
+| [`spring-boot-starter`](#spring-boot-starter) | Add-on to `java-starter`: Spring Boot 4 applications |
+
+The add-on bundles hold only the framework skills. Install the language bundle first, then the add-on.
 
 ## Usage
 
@@ -20,6 +24,10 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -p ~/code/new-se
 fgk bundle import Joessst-Dev/starter-skill-bundles#java-starter
 fgk bundle install java-starter -p ~/code/new-app
 
+# a web API: the language bundle, then its add-on
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -p ~/code/new-api
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-api
+
 # see what a bundle contains
 fgk bundle show Joessst-Dev/starter-skill-bundles#go-starter
 ```
@@ -28,7 +36,7 @@ Skills are not pinned: they install at the newest upstream version. Skills added
 installed by installing the bundle again.
 
 Skills that declare a version (`samber/cc-skills-golang` and the conventions skills here) are tracked by
-version. The Ginkgo and `github/awesome-copilot` skills declare none, so fgk installs them **untracked**
+version. The Ginkgo and `github/awesome-copilot` skills (the Java and Spring ones) declare none, so fgk installs them **untracked**
 unless told otherwise. To get updates for them too, track them by content hash:
 
 ```sh
@@ -57,6 +65,30 @@ fgk check && fgk update
 | `java-conventions`: house rules (readable names, at most 2 nesting levels, methods under 80 lines, Maven/Gradle defaults, definition of done, skill routing) | [this repository](skills/java-conventions/SKILL.md) |
 | `java-development`, `java-junit`, `java-testcontainers`, `java-docs` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
 | `java-debugging`, `java-diagnostics`, `java-upgrade` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
+
+## go-webapi-starter
+
+Install it on top of [`go-starter`](#go-starter).
+
+| Skill | Source |
+|-------|--------|
+| `fiber-conventions`: Fiber v3 rules (handler/service/repository layering, RFC 9457 errors through one error handler, validation, OpenAPI, project defaults, definition of done, skill routing); builds on `go-conventions` | [this repository](skills/fiber-conventions/SKILL.md) |
+| `golang-database`, `golang-observability`, `golang-dependency-injection` | [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang) |
+
+> **Note:** no Fiber skill from a well-known source exists yet, so the Fiber guidance lives in `fiber-conventions`.
+
+## spring-boot-starter
+
+Install it on top of [`java-starter`](#java-starter).
+
+| Skill | Source |
+|-------|--------|
+| `spring-boot-conventions`: Spring Boot rules (controller/service/repository layering, RFC 9457 `ProblemDetail` errors from one advice, validation, configuration, project defaults, definition of done, skill routing); builds on `java-conventions` | [this repository](skills/spring-boot-conventions/SKILL.md) |
+| `java-springboot`, `create-spring-boot-java-project`, `spring-boot-testing`, `spring-security` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
+| `spring-observability`, `java-hibernate-jpa`, `spring-boot-4-migration` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
+
+> **Note:** `spring-observability` mentions an optional third-party developer console (BootUI) and how to install
+> its skill. It asks for consent first and is meant for local profiles only.
 
 ## Changing the bundles
 

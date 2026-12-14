@@ -11,8 +11,8 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 
 | Path | What it is |
 |------|------------|
-| `.bundle.yaml` | The bundle file: the `go-starter` and `java-starter` bundles and their skills |
-| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`) |
+| `.bundle.yaml` | The bundle file: the language bundles `go-starter` and `java-starter`, their add-ons `go-webapi-starter` and `spring-boot-starter`, and their skills |
+| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `fiber-conventions`, `spring-boot-conventions`) |
 | `README.md` | User-facing list of the bundles and their skills |
 | `.github/workflows/check.yml` | CI: `faehigkeiten bundle repo check` |
 | `.faehigkeiten.lock.yaml` | Skills installed **for working on this repo** (not shipped). Restore them with `fgk install` |
@@ -27,15 +27,20 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 - **Bump `version` in a local `SKILL.md` whenever you change its content.** Installed copies are tracked by
   version, so users get no update without a bump. Patch for wording fixes, minor for a new rule, major for a
   rule that changes or is removed.
-- **Keep the two conventions skills parallel.** `go-conventions` and `java-conventions` have the same five
+- **Keep the conventions skills parallel.** `go-conventions` and `java-conventions` have the same five
   sections (readable names, function/method shape, project defaults, definition of done, skill routing). A
-  rule added to one usually belongs in the other.
+  rule added to one usually belongs in the other. The same goes for the framework skills `fiber-conventions` and
+  `spring-boot-conventions` (layering, HTTP API rules, project defaults, definition of done, skill routing). They
+  build on their language skill and do not repeat its rules.
 - **Keep the house rules intact** unless the user asks to change them: descriptive names (only the idioms
   listed in the skill may be short), at most 2 nesting levels, and 80 lines as the refactoring signal.
 - **Keep docs in sync.** When a bundle's skills change, update its table in `README.md` and the
-  "Which skill to load" table of its conventions skill.
+  "Which skill to load" table of its conventions skill (`<lang>-conventions` or `<framework>-conventions`).
 - **Each bundle covers one language.** A new language gets a new bundle (`fgk bundle repo create`) and its
   own `<lang>-conventions` skill with the same five sections.
+- **A framework gets an add-on bundle**, not a copy of the language bundle: it lists only the framework skills
+  and a `<framework>-conventions` skill, and users install it after the language bundle. Its description starts
+  with "Add-on to `<lang>-starter`".
 
 ## Adding an external skill
 
@@ -66,7 +71,8 @@ fgk bundle repo check          # fetches every source; must report 0 errors
   `.agents/skills` show up as "in no bundle". They are tools for working on this repo, not part of a
   bundle, and CI does not see them.
 - After changing a bundle, test-install it into a temporary directory:
-  `fgk bundle install "$PWD#go-starter" -p "$(mktemp -d)" -a claude-code`.
+  `fgk bundle install "$PWD#go-starter" -p "$(mktemp -d)" -a claude-code`. Test an add-on bundle in the same
+  directory as its language bundle, installed after it.
 
 ## Skills for working on this repo
 
