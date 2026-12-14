@@ -24,8 +24,18 @@ fgk bundle install java-starter -p ~/code/new-app
 fgk bundle show Joessst-Dev/starter-skill-bundles#go-starter
 ```
 
-Skills are not pinned: they install at the newest upstream version, and `fgk update` keeps them current.
-Skills added to a bundle later are installed by installing the bundle again.
+Skills are not pinned: they install at the newest upstream version. Skills added to a bundle later are
+installed by installing the bundle again.
+
+Skills that declare a version (`samber/cc-skills-golang` and the conventions skills here) are tracked by
+version. The Ginkgo and `github/awesome-copilot` skills declare none, so fgk installs them **untracked**
+unless told otherwise. To get updates for them too, track them by content hash:
+
+```sh
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -t hash   # at install time
+fgk track hash overview setup writing-specs …                             # or afterwards
+fgk check && fgk update
+```
 
 ## go-starter
 
