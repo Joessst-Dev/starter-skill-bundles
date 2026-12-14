@@ -9,11 +9,13 @@ fgk supports.
 |--------|-----|
 | [`go-starter`](#go-starter) | Go services and CLIs |
 | [`java-starter`](#java-starter) | Plain Java projects with Maven or Gradle |
+| [`typescript-starter`](#typescript-starter) | TypeScript projects with npm, ESLint and Vitest |
 | [`go-webapi-starter`](#go-webapi-starter) | Extends `go-starter`: HTTP APIs with Fiber v3 |
 | [`go-cli-starter`](#go-cli-starter) | Extends `go-starter`: command-line tools with Cobra and Viper |
 | [`spring-boot-starter`](#spring-boot-starter) | Extends `java-starter`: Spring Boot 4 applications |
 | [`go-postgres-starter`](#go-postgres-starter) | Extends `go-starter`: PostgreSQL with pgx, sqlc and goose |
 | [`spring-boot-postgres-starter`](#spring-boot-postgres-starter) | Extends `spring-boot-starter`: PostgreSQL with Spring Data JPA and Flyway |
+| [`angular-starter`](#angular-starter) | Extends `typescript-starter`: Angular apps with signals, OnPush, zoneless change detection, Nx and NgRx for complex state |
 | [`frontend-design-starter`](#frontend-design-starter) | Standalone: frontend design with Tailwind CSS v4, accessibility and visual checks |
 
 The framework and database bundles extend the bundle they build on: they list only the skills of a framework or a
@@ -30,6 +32,8 @@ flowchart BT
     javaStarter["java-starter"]
     springBoot["spring-boot-starter"] --> javaStarter
     springBootPostgres["spring-boot-postgres-starter"] --> springBoot
+    typescriptStarter["typescript-starter"]
+    angular["angular-starter"] --> typescriptStarter
     frontendDesign["frontend-design-starter"]
 ```
 
@@ -55,6 +59,10 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-postgres-starte
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-api
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-postgres-starter -p ~/code/new-api
 
+# an Angular app in an Nx workspace, styled with Tailwind: typescript-starter, the Angular and Nx skills, and the design bundle
+fgk bundle install Joessst-Dev/starter-skill-bundles#angular-starter -p ~/code/new-frontend
+fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-frontend
+
 # a server-rendered Go web app styled with Tailwind: add the standalone design bundle
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-site
 fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-site
@@ -66,10 +74,11 @@ fgk bundle show Joessst-Dev/starter-skill-bundles#go-webapi-starter
 Skills are not pinned: they install at the newest upstream version. Skills added to a bundle later are
 installed by installing the bundle again.
 
-Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth` and the
-conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring ones),
-`wshobson/agents` (`postgresql-table-design` and the design skills) and `anthropics/skills` skills declare none, so
-fgk installs them **untracked** unless told otherwise. To get updates for them too, track them by content hash:
+Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth`, `angular/skills`
+and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
+ones), `wshobson/agents` (`postgresql-table-design`, the design, TypeScript and Nx skills), `anthropics/skills`,
+`nrwl/nx-ai-agents-config` and `danielsogl/skills` skills declare none, so fgk installs them **untracked** unless told
+otherwise. To get updates for them too, track them by content hash:
 
 ```sh
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -t hash   # at install time
@@ -97,6 +106,13 @@ fgk check && fgk update
 | `java-conventions`: house rules (readable names, at most 2 nesting levels, methods under 80 lines, Maven/Gradle defaults, definition of done, skill routing) | [this repository](skills/java-conventions/SKILL.md) |
 | `java-development`, `java-junit`, `java-testcontainers`, `java-docs` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
 | `java-debugging`, `java-diagnostics`, `java-upgrade` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
+
+## typescript-starter
+
+| Skill | Source |
+|-------|--------|
+| `typescript-conventions`: house rules (readable names, at most 2 nesting levels, functions under 80 lines, given/when/then tests, strict `tsconfig`, ESLint and Prettier defaults, definition of done, skill routing) | [this repository](skills/typescript-conventions/SKILL.md) |
+| `typescript-advanced-types`, `javascript-testing-patterns` | [wshobson/agents](https://github.com/wshobson/agents) |
 
 ## go-webapi-starter
 
@@ -172,10 +188,33 @@ content hash (`fgk track hash supabase-postgres-best-practices`) to get every up
 `golang-database` or `java-hibernate-jpa` with an older version of a web add-on keep them; reinstalling the web add-on
 no longer adds them.
 
+## angular-starter
+
+Extends [`typescript-starter`](#typescript-starter) and installs all its skills, plus the ones below. For the design
+rules, install [`frontend-design-starter`](#frontend-design-starter) next to it.
+
+| Skill | Source |
+|-------|--------|
+| `angular-conventions`: Angular rules (signals for reactivity, `OnPush` on every component, zoneless change detection, functional APIs such as `input()`, `output()` and `inject()` instead of decorators, feature/ui/data-access/util layering as Nx libraries with module boundaries, NgRx only for complex state, Nx as the recommended workspace, ESLint rules that check all of it, definition of done, skill routing); builds on `typescript-conventions` | [this repository](skills/angular-conventions/SKILL.md) |
+| `angular-developer`, `angular-new-app` | [angular/skills](https://github.com/angular/skills) |
+| `nx-workspace`, `nx-generate`, `nx-run-tasks`, `nx-plugins` | [nrwl/nx-ai-agents-config](https://github.com/nrwl/nx-ai-agents-config) |
+| `nx-workspace-patterns` | [wshobson/agents](https://github.com/wshobson/agents) |
+| `ngrx-signals` | [danielsogl/skills](https://github.com/danielsogl/skills) |
+
+> **Note:** Nx is the recommended workspace; `angular-conventions` gives the `create-nx-workspace` command.
+> `angular-new-app` covers the plain Angular CLI, for when you do not want Nx; its `ng generate` advice does not apply
+> in an Nx workspace. The official Angular skills leave some choices open (decorators in older apps, zone-based
+> change detection); `angular-conventions` decides them. The Nx Cloud skills of `nrwl/nx-ai-agents-config`
+> (`monitor-ci`, `nx-cloud-*`) are left out because they need an Nx Cloud account; add them with
+> `fgk install nrwl/nx-ai-agents-config <skill>` if you use it. `ngrx-signals` is a community skill (there is no
+> official NgRx skill) for the NgRx SignalStore, and `angular-conventions` uses NgRx only when the app has to manage
+> complex state. It also ships the author's eval files (`evals/`), which it does not run.
+
 ## frontend-design-starter
 
 A standalone bundle: it extends no other bundle and covers no language. Install it next to the bundle of the backend or
-framework that renders the pages (Go templates or templ, Thymeleaf, a JavaScript app).
+framework that renders the pages (Go templates or templ, Thymeleaf, Angular with `angular-starter`, another
+JavaScript app).
 
 | Skill | Source |
 |-------|--------|

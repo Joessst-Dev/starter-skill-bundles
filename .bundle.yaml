@@ -229,3 +229,45 @@ bundles:
       - name: webapp-testing
         url: anthropics/skills
         path: skills/webapp-testing
+  - name: typescript-starter
+    description: Starter skills for TypeScript projects (npm, ESLint, Vitest)
+    skills:
+      - name: typescript-conventions
+        path: skills/typescript-conventions
+      - name: typescript-advanced-types
+        url: wshobson/agents
+        path: plugins/javascript-typescript/skills/typescript-advanced-types
+      - name: javascript-testing-patterns
+        url: wshobson/agents
+        path: plugins/javascript-typescript/skills/javascript-testing-patterns
+  - name: angular-starter
+    description: Extends typescript-starter for Angular apps with signals, OnPush, zoneless change detection and Nx
+    extends:
+      - typescript-starter
+    skills:
+      - name: angular-conventions
+        path: skills/angular-conventions
+      - name: angular-developer
+        url: angular/skills
+        path: angular-developer
+      - name: angular-new-app
+        url: angular/skills
+        path: angular-new-app
+      - name: nx-workspace
+        url: nrwl/nx-ai-agents-config
+        path: generated/.agents/skills/nx-workspace
+      - name: nx-generate
+        url: nrwl/nx-ai-agents-config
+        path: generated/.agents/skills/nx-generate
+      - name: nx-run-tasks
+        url: nrwl/nx-ai-agents-config
+        path: generated/.agents/skills/nx-run-tasks
+      - name: nx-plugins
+        url: nrwl/nx-ai-agents-config
+        path: generated/.agents/skills/nx-plugins
+      - name: nx-workspace-patterns
+        url: wshobson/agents
+        path: plugins/developer-essentials/skills/nx-workspace-patterns
+      - name: ngrx-signals
+        url: danielsogl/skills
+        path: skills/ngrx-signals
