@@ -1,7 +1,7 @@
 ---
 name: go-conventions
-description: 'House conventions for Go code: readable names, at most 2 nesting levels, functions under 80 lines, project defaults, the definition of done and which bundled skill to load for which topic. Use when writing, reviewing or refactoring Go code, or starting a new Go project.'
-version: 0.1.0
+description: 'House conventions for Go code: readable names, at most 2 nesting levels, functions under 80 lines, tests in given/when/then blocks, project defaults, the definition of done and which bundled skill to load for which topic. Use when writing, reviewing or refactoring Go code or tests, or starting a new Go project.'
+version: 0.2.0
 ---
 
 # Go conventions
@@ -81,6 +81,39 @@ smaller functions, each doing one step. Do not grow an existing function past 80
 
 Ginkgo container closures (`Describe`, `Context`, `When`, `It`) are test structure, not control flow,
 and do not count as nesting. Control flow inside them follows the same rules.
+
+**Tests have a given, a when and a then block.** Every spec body (`It`, or the function of a
+`DescribeTable`) is split into three blocks, in this order, each starting with its comment on its own
+line and separated by a blank line:
+
+- `// given`: the setup: inputs, fakes and the object under test.
+- `// when`: exactly the one call being tested, its outcome stored in a descriptive name.
+- `// then`: the assertions, and nothing else.
+
+```go
+var _ = Describe("missingItems", func() {
+    It("reports the SKUs without enough stock", func() {
+        // given
+        order := Order{Items: []Item{{SKU: "apple", Quantity: 3}}}
+        stock := map[string]int{"apple": 1}
+
+        // when
+        missing := missingItems(order, stock)
+
+        // then
+        Expect(missing).To(ConsistOf("apple"))
+    })
+})
+```
+
+- Leave out `// given` when there is nothing to set up. Never leave out `// when` or `// then`.
+- When the call and the assertion cannot be separated (`Expect(func() { … }).To(Panic())`), write one
+  `// when / then` block.
+- Setup in `BeforeEach` is the given of each `It`. The `It` body still marks `// when` and `// then`,
+  and `// given` for setup of its own.
+- In a `DescribeTable`, the `Entry` parameters are the given; the table function has `// when` and
+  `// then`.
+- Tests with plain `testing` follow the same rule in the test function or `t.Run` closure.
 
 ## 3. Project defaults
 

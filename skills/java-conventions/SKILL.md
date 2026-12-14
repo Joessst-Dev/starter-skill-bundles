@@ -1,7 +1,7 @@
 ---
 name: java-conventions
-description: 'House conventions for plain Java code: readable names, at most 2 nesting levels, methods under 80 lines, Maven/Gradle project defaults, the definition of done and which bundled skill to load for which topic. Use when writing, reviewing or refactoring Java code, or starting a new Java project.'
-version: 0.1.0
+description: 'House conventions for plain Java code: readable names, at most 2 nesting levels, methods under 80 lines, tests in given/when/then blocks, Maven/Gradle project defaults, the definition of done and which bundled skill to load for which topic. Use when writing, reviewing or refactoring Java code or tests, or starting a new Java project.'
+version: 0.2.0
 ---
 
 # Java conventions
@@ -75,6 +75,33 @@ nested loops; use it when it is.
 
 **80 lines is a refactoring signal.** A method that reaches 80 lines does too much. Split it into
 smaller methods, each doing one step. Do not grow an existing method past 80 lines; split it first.
+
+**Tests have a given, a when and a then block.** Every `@Test` and `@ParameterizedTest` method is split
+into three blocks, in this order, each starting with its comment on its own line and separated by a
+blank line:
+
+- `// given`: the setup: inputs, mocks and the object under test.
+- `// when`: exactly the one call being tested, its outcome stored in a descriptive name.
+- `// then`: the assertions and Mockito `verify(…)` calls, and nothing else.
+
+```java
+@Test
+void reportsSkusWithoutStock() {
+    // given
+    Order order = new Order(List.of(new Item("apple", 3)));
+    Map<String, Integer> stock = Map.of("apple", 1);
+
+    // when
+    List<String> missing = missingItems(order, stock);
+
+    // then
+    assertThat(missing).containsExactly("apple");
+}
+```
+
+- Leave out `// given` when there is nothing to set up. Never leave out `// when` or `// then`.
+- When the call and the assertion cannot be separated (`assertThatThrownBy(() -> …)`, `assertThrows`),
+  write one `// when / then` block.
 
 ## 3. Project defaults
 
