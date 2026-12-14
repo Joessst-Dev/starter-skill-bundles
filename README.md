@@ -9,14 +9,15 @@ fgk supports.
 |--------|-----|
 | [`go-starter`](#go-starter) | Go services and CLIs |
 | [`java-starter`](#java-starter) | Plain Java projects with Maven or Gradle |
-| [`go-webapi-starter`](#go-webapi-starter) | Add-on to `go-starter`: HTTP APIs with Fiber v3 |
-| [`go-cli-starter`](#go-cli-starter) | Add-on to `go-starter`: command-line tools with Cobra and Viper |
-| [`spring-boot-starter`](#spring-boot-starter) | Add-on to `java-starter`: Spring Boot 4 applications |
-| [`go-postgres-starter`](#go-postgres-starter) | Add-on to `go-starter`: PostgreSQL with pgx, sqlc and goose |
-| [`spring-boot-postgres-starter`](#spring-boot-postgres-starter) | Add-on to `spring-boot-starter`: PostgreSQL with Spring Data JPA and Flyway |
+| [`go-webapi-starter`](#go-webapi-starter) | Extends `go-starter`: HTTP APIs with Fiber v3 |
+| [`go-cli-starter`](#go-cli-starter) | Extends `go-starter`: command-line tools with Cobra and Viper |
+| [`spring-boot-starter`](#spring-boot-starter) | Extends `java-starter`: Spring Boot 4 applications |
+| [`go-postgres-starter`](#go-postgres-starter) | Extends `go-starter`: PostgreSQL with pgx, sqlc and goose |
+| [`spring-boot-postgres-starter`](#spring-boot-postgres-starter) | Extends `spring-boot-starter`: PostgreSQL with Spring Data JPA and Flyway |
 
-The add-on bundles hold only the skills of a framework or a database. Install the bundle they build on first, then
-the add-on.
+The framework and database bundles extend the bundle they build on: they list only the skills of a framework or a
+database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter` brings
+`spring-boot-starter` and `java-starter` with it. Inheritance needs faehigkeiten 0.7.0 or later.
 
 ## Usage
 
@@ -28,21 +29,18 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -p ~/code/new-se
 fgk bundle import Joessst-Dev/starter-skill-bundles#java-starter
 fgk bundle install java-starter -p ~/code/new-app
 
-# a web API: the language bundle, then its add-on
-fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -p ~/code/new-api
-fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-api
-
-# a command-line tool: the language bundle, then its add-on
-fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -p ~/code/new-tool
+# a command-line tool: go-starter and the Cobra skills in one step
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-cli-starter -p ~/code/new-tool
 
-# a Spring Boot app with PostgreSQL: language, framework, database
-fgk bundle install Joessst-Dev/starter-skill-bundles#java-starter -p ~/code/new-app
-fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-starter -p ~/code/new-app
+# a Spring Boot app with PostgreSQL: java-starter, spring-boot-starter and the database skills
 fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-postgres-starter -p ~/code/new-app
 
-# see what a bundle contains
-fgk bundle show Joessst-Dev/starter-skill-bundles#go-starter
+# a Go web API with PostgreSQL: install both; the second only adds what the first lacks
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-api
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-postgres-starter -p ~/code/new-api
+
+# see what a bundle contains; FROM shows the bundle each skill is inherited from
+fgk bundle show Joessst-Dev/starter-skill-bundles#go-webapi-starter
 ```
 
 Skills are not pinned: they install at the newest upstream version. Skills added to a bundle later are
@@ -82,7 +80,7 @@ fgk check && fgk update
 
 ## go-webapi-starter
 
-Install it on top of [`go-starter`](#go-starter).
+Extends [`go-starter`](#go-starter) and installs all its skills, plus:
 
 | Skill | Source |
 |-------|--------|
@@ -94,7 +92,7 @@ Install it on top of [`go-starter`](#go-starter).
 
 ## go-cli-starter
 
-Install it on top of [`go-starter`](#go-starter).
+Extends [`go-starter`](#go-starter) and installs all its skills, plus:
 
 | Skill | Source |
 |-------|--------|
@@ -106,7 +104,7 @@ Install it on top of [`go-starter`](#go-starter).
 
 ## spring-boot-starter
 
-Install it on top of [`java-starter`](#java-starter).
+Extends [`java-starter`](#java-starter) and installs all its skills, plus:
 
 | Skill | Source |
 |-------|--------|
@@ -120,8 +118,8 @@ Install it on top of [`java-starter`](#java-starter).
 
 ## go-postgres-starter
 
-Install it on top of [`go-starter`](#go-starter), and after [`go-webapi-starter`](#go-webapi-starter) or
-[`go-cli-starter`](#go-cli-starter) if you use one.
+Extends [`go-starter`](#go-starter) and installs all its skills, plus the ones below. With a web API or a CLI, install
+[`go-webapi-starter`](#go-webapi-starter) or [`go-cli-starter`](#go-cli-starter) as well.
 
 | Skill | Source |
 |-------|--------|
@@ -135,7 +133,8 @@ Install it on top of [`go-starter`](#go-starter), and after [`go-webapi-starter`
 
 ## spring-boot-postgres-starter
 
-Install it on top of [`spring-boot-starter`](#spring-boot-starter).
+Extends [`spring-boot-starter`](#spring-boot-starter), and through it [`java-starter`](#java-starter), and installs all
+their skills, plus:
 
 | Skill | Source |
 |-------|--------|
@@ -162,6 +161,7 @@ fgk bundle repo add -b go-starter samber/cc-skills-golang golang-grpc    # add a
 fgk bundle repo remove -b go-starter golang-modernize                     # remove one
 fgk bundle repo skill go-http -b go-starter -d "…; use when …"            # write a new skill here
 fgk bundle repo create python-starter -d "Starter skills for Python"      # add a bundle
+fgk bundle repo extend -b django-starter python-starter                   # let a bundle inherit another
 fgk bundle repo check                                                     # check it as others will read it
 ```
 

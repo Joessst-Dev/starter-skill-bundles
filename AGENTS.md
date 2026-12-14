@@ -11,7 +11,7 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 
 | Path | What it is |
 |------|------------|
-| `.bundle.yaml` | The bundle file: the language bundles `go-starter` and `java-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter` and `spring-boot-starter`, the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, and their skills |
+| `.bundle.yaml` | The bundle file: the language bundles `go-starter` and `java-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter` and `spring-boot-starter`, the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, and their skills. Each add-on `extends` the bundle it builds on |
 | `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `fiber-conventions`, `cobra-conventions`, `spring-boot-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`) |
 | `README.md` | User-facing list of the bundles and their skills |
 | `.github/workflows/check.yml` | CI: `faehigkeiten bundle repo check` |
@@ -20,8 +20,9 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 
 ## Rules
 
-- **Change `.bundle.yaml` only through `fgk bundle repo`**, not by hand: `add`, `remove`, `skill`, `create`.
-  These commands keep the comments and layout of the file and refuse sources that others could not fetch.
+- **Change `.bundle.yaml` only through `fgk bundle repo`**, not by hand: `add`, `remove`, `skill`, `create`,
+  `describe`, `extend`, `unextend`, `exclude`, `include`. These commands keep the comments and layout of the file and
+  refuse sources that others could not fetch. Bundle inheritance (`extends`) needs faehigkeiten 0.7.0 or later.
 - **Do not pin versions.** The bundles track the latest upstream, so never add `@version`.
 - **External sources are `owner/repo` or git URLs only.** Never use local directories.
 - **Bump `version` in a local `SKILL.md` whenever you change its content.** Installed copies are tracked by
@@ -42,13 +43,14 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
   `<…>-<db>-conventions`).
 - **Each bundle covers one language.** A new language gets a new bundle (`fgk bundle repo create`) and its
   own `<lang>-conventions` skill with the same five sections.
-- **A framework gets an add-on bundle**, not a copy of the language bundle: it lists only the framework skills
-  and a `<framework>-conventions` skill, and users install it after the language bundle. Its description starts
-  with "Add-on to `<lang>-starter`".
+- **A framework gets an add-on bundle**, not a copy of the language bundle: it extends the language bundle
+  (`fgk bundle repo extend -b <add-on> <lang>-starter`) and lists only the framework skills and a
+  `<framework>-conventions` skill, never skills it inherits. Users install only the add-on. Its description starts
+  with "Extends `<lang>-starter`".
 - **A database gets an add-on bundle too**, `<lang or framework>-<db>-starter` (for example
   `spring-boot-postgres-starter`). It lists only the database skills and a `<lang or framework>-<db>-conventions`
-  skill, and users install it after the bundle it builds on. Its description starts with "Add-on to `<that bundle>`".
-  Database skills belong there, not in the framework add-on.
+  skill, and extends the bundle it builds on, so users install only the add-on. Its description starts with
+  "Extends `<that bundle>`". Database skills belong there, not in the framework add-on.
 
 ## Adding an external skill
 
@@ -79,8 +81,9 @@ fgk bundle repo check          # fetches every source; must report 0 errors
   `.agents/skills` show up as "in no bundle". They are tools for working on this repo, not part of a
   bundle, and CI does not see them.
 - After changing a bundle, test-install it into a temporary directory:
-  `fgk bundle install "$PWD#go-starter" -p "$(mktemp -d)" -a claude-code`. Test an add-on bundle in the same
-  directory as its language bundle, installed after it.
+  `fgk bundle install "$PWD#go-starter" -p "$(mktemp -d)" -a claude-code`. Test an add-on bundle alone in a fresh
+  directory: it must install the skills of the bundles it extends too (`fgk bundle show "$PWD#<add-on>"` lists them
+  with a FROM column).
 
 ## Skills for working on this repo
 
