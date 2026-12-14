@@ -11,8 +11,8 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 
 | Path | What it is |
 |------|------------|
-| `.bundle.yaml` | The bundle file: the language bundles `go-starter` and `java-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter` and `spring-boot-starter`, the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, the standalone `frontend-design-starter`, and their skills. Each add-on `extends` the bundle it builds on |
-| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `fiber-conventions`, `cobra-conventions`, `spring-boot-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`, `frontend-design-conventions`) |
+| `.bundle.yaml` | The bundle file: the language bundles `go-starter`, `java-starter` and `typescript-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter`, `spring-boot-starter` and `angular-starter`, the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, the standalone `frontend-design-starter`, and their skills. Each add-on `extends` the bundle it builds on |
+| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `typescript-conventions`, `fiber-conventions`, `cobra-conventions`, `spring-boot-conventions`, `angular-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`, `frontend-design-conventions`) |
 | `README.md` | User-facing list of the bundles and their skills |
 | `.github/workflows/check.yml` | CI: `faehigkeiten bundle repo check` |
 | `.faehigkeiten.lock.yaml` | Skills installed **for working on this repo** (not shipped). Restore them with `fgk install` |
@@ -28,11 +28,12 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 - **Bump `version` in a local `SKILL.md` whenever you change its content.** Installed copies are tracked by
   version, so users get no update without a bump. Patch for wording fixes, minor for a new rule, major for a
   rule that changes or is removed.
-- **Keep the conventions skills parallel.** `go-conventions` and `java-conventions` have the same five
-  sections (readable names, function/method shape, project defaults, definition of done, skill routing). A
-  rule added to one usually belongs in the other. The same goes for the framework skills `fiber-conventions` and
+- **Keep the conventions skills parallel.** `go-conventions`, `java-conventions` and `typescript-conventions` have
+  the same five sections (readable names, function/method shape, project defaults, definition of done, skill
+  routing). A rule added to one usually belongs in the others. The same goes for the framework skills `fiber-conventions` and
   `spring-boot-conventions` (layering, HTTP API rules, project defaults, definition of done, skill routing), and
-  `cobra-conventions` with CLI interface rules in place of the HTTP API rules. They build on their language skill and
+  `cobra-conventions` with CLI interface rules and `angular-conventions` with reactivity and component rules in place
+  of the HTTP API rules. They build on their language skill and
   do not repeat its rules. And for the database skills `go-postgres-conventions`
   and `spring-boot-postgres-conventions` (data access shape, schema and migrations, project defaults, definition of
   done, skill routing), which build on the language and framework skills. `frontend-design-conventions` has its own

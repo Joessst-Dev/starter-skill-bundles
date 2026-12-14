@@ -1,14 +1,15 @@
 ---
 name: frontend-design-conventions
 description: 'House conventions for frontend design with Tailwind CSS v4: design direction, Tailwind and styling rules, accessibility and responsive defaults, project defaults, the definition of done and which bundled skill to load. Use when designing, building, restyling or reviewing a web UI, page or component, or setting up Tailwind CSS in a project.'
-version: 0.1.0
+version: 0.1.1
 ---
 
 # Frontend design conventions
 
 These rules apply to any web UI styled with [Tailwind CSS v4](https://tailwindcss.com/docs), whatever renders the
-markup: React or another JavaScript framework, Go templates, templ, Thymeleaf or plain HTML. The backend code follows
-its own conventions skill (`go-conventions`, `java-conventions` and their framework skills). Where the two disagree on
+markup: Angular, React or another JavaScript framework, Go templates, templ, Thymeleaf or plain HTML. The rest of the
+code follows its own conventions skill (`go-conventions`, `java-conventions`, `typescript-conventions` and their
+framework skills, such as `angular-conventions`). Where the two disagree on
 a question of markup, styling or accessibility, this skill wins.
 
 The house rules hold for component and template code too: descriptive names (`OrderSummaryCard`, not `Card2`), at
@@ -96,4 +97,4 @@ check is still failing.
 | Auditing a site for accessibility and fixing violations | `wcag-audit-patterns` |
 | Microinteractions, transitions, loading and feedback states | `interaction-design` |
 | Screenshots, console logs and browser checks of the running app | `webapp-testing` |
-| Backend code of the project | the language conventions skill (`go-conventions`, `java-conventions`, …) |
+| Application code of the project | the language or framework conventions skill (`go-conventions`, `java-conventions`, `typescript-conventions`, `angular-conventions`, …) |
