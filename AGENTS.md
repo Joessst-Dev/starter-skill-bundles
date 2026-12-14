@@ -11,8 +11,8 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 
 | Path | What it is |
 |------|------------|
-| `.bundle.yaml` | The bundle file: the language bundles `go-starter` and `java-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter` and `spring-boot-starter`, the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, and their skills. Each add-on `extends` the bundle it builds on |
-| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `fiber-conventions`, `cobra-conventions`, `spring-boot-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`) |
+| `.bundle.yaml` | The bundle file: the language bundles `go-starter` and `java-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter` and `spring-boot-starter`, the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, the standalone `frontend-design-starter`, and their skills. Each add-on `extends` the bundle it builds on |
+| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `fiber-conventions`, `cobra-conventions`, `spring-boot-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`, `frontend-design-conventions`) |
 | `README.md` | User-facing list of the bundles and their skills |
 | `.github/workflows/check.yml` | CI: `faehigkeiten bundle repo check` |
 | `.faehigkeiten.lock.yaml` | Skills installed **for working on this repo** (not shipped). Restore them with `fgk install` |
@@ -35,14 +35,19 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
   `cobra-conventions` with CLI interface rules in place of the HTTP API rules. They build on their language skill and
   do not repeat its rules. And for the database skills `go-postgres-conventions`
   and `spring-boot-postgres-conventions` (data access shape, schema and migrations, project defaults, definition of
-  done, skill routing), which build on the language and framework skills.
+  done, skill routing), which build on the language and framework skills. `frontend-design-conventions` has its own
+  five sections (design direction, Tailwind and styling rules, project defaults, definition of done, skill routing).
 - **Keep the house rules intact** unless the user asks to change them: descriptive names (only the idioms
   listed in the skill may be short), at most 2 nesting levels, and 80 lines as the refactoring signal.
 - **Keep docs in sync.** When a bundle's skills change, update its table in `README.md` and the
-  "Which skill to load" table of its conventions skill (`<lang>-conventions`, `<framework>-conventions` or
-  `<…>-<db>-conventions`).
+  "Which skill to load" table of its conventions skill (`<lang>-conventions`, `<framework>-conventions`,
+  `<…>-<db>-conventions` or `<topic>-conventions`).
 - **Each bundle covers one language.** A new language gets a new bundle (`fgk bundle repo create`) and its
   own `<lang>-conventions` skill with the same five sections.
+- **A topic that is not tied to one language gets a standalone bundle**, `<topic>-starter` without `extends` (for
+  example `frontend-design-starter`). Users install it next to their language or framework bundle. It has a
+  `<topic>-conventions` skill that applies the house rules and points to the language conventions for the rest.
+  Its description starts with "Standalone".
 - **A framework gets an add-on bundle**, not a copy of the language bundle: it extends the language bundle
   (`fgk bundle repo extend -b <add-on> <lang>-starter`) and lists only the framework skills and a
   `<framework>-conventions` skill, never skills it inherits. Users install only the add-on. Its description starts
