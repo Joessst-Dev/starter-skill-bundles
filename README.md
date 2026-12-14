@@ -92,7 +92,7 @@ fgk check && fgk update
 
 | Skill | Source |
 |-------|--------|
-| `go-conventions`: house rules (readable names, at most 2 nesting levels, functions under 80 lines, project defaults, definition of done, skill routing) | [this repository](skills/go-conventions/SKILL.md) |
+| `go-conventions`: house rules (readable names, at most 2 nesting levels, functions under 80 lines, at most 2 return values, project defaults, definition of done, skill routing) | [this repository](skills/go-conventions/SKILL.md) |
 | `golang-code-style`, `golang-naming`, `golang-error-handling`, `golang-project-layout` | [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang) |
 | `golang-testing`, `golang-lint`, `golang-continuous-integration`, `golang-security` | [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang) |
 | `golang-concurrency`, `golang-context`, `golang-dependency-management`, `golang-modernize` | [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang) |
