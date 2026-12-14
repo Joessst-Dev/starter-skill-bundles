@@ -1,7 +1,7 @@
 ---
 name: spring-boot-postgres-conventions
 description: 'House conventions for PostgreSQL in Spring Boot 4 with Spring Data JPA and Flyway: repository and entity shape, transactions, error mapping, migrations, project defaults, the definition of done and which bundled skill to load. Builds on spring-boot-conventions. Use when writing, reviewing or testing entities, repositories, queries or Flyway migrations, or adding a database to a Spring Boot application.'
-version: 0.1.0
+version: 0.1.1
 ---
 
 # Spring Boot + PostgreSQL conventions
@@ -82,7 +82,9 @@ spring.jpa.open-in-view=false
 ```
 
 - One `@TestConfiguration` (`TestcontainersConfiguration`) declares a `@ServiceConnection` `PostgreSQLContainer` bean
-  with the same Postgres major as production. Tests import it, and a `TestApplication` main
+  with the same Postgres major as production. Import `org.testcontainers.postgresql.PostgreSQLContainer` (Testcontainers
+  2), not the old `org.testcontainers.containers.PostgreSQLContainer`. Tests import the configuration, and a
+  `TestApplication` main
   (`SpringApplication.from(Application::main).with(TestcontainersConfiguration.class)`) uses it for local runs.
 - The Actuator readiness probe includes the database (`management.endpoint.health.group.readiness.include=readinessState,db`).
 
