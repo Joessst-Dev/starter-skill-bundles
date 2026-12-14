@@ -84,8 +84,8 @@ spring.jpa.open-in-view=false
 - One `@TestConfiguration` (`TestcontainersConfiguration`) declares a `@ServiceConnection` `PostgreSQLContainer` bean
   with the same Postgres major as production. Import `org.testcontainers.postgresql.PostgreSQLContainer` (Testcontainers
   2), not the old `org.testcontainers.containers.PostgreSQLContainer`. Tests import the configuration, and a
-  `TestApplication` main
-  (`SpringApplication.from(Application::main).with(TestcontainersConfiguration.class)`) uses it for local runs.
+  `TestApplication` main (`SpringApplication.from(Application::main).with(TestcontainersConfiguration.class)`) uses
+  it for local runs.
 - The Actuator readiness probe includes the database (`management.endpoint.health.group.readiness.include=readinessState,db`).
 
 ## 4. Definition of done
