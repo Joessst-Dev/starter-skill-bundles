@@ -173,3 +173,17 @@ bundles:
       - name: postgresql-table-design
         url: wshobson/agents
         path: plugins/database-design/skills/postgresql-table-design
+  - name: go-cli-starter
+    description: Add-on to go-starter for command-line tools with Cobra and Viper
+    skills:
+      - name: cobra-conventions
+        path: skills/cobra-conventions
+      - name: golang-cli
+        url: samber/cc-skills-golang
+        path: skills/golang-cli
+      - name: golang-spf13-cobra
+        url: samber/cc-skills-golang
+        path: skills/golang-spf13-cobra
+      - name: golang-spf13-viper
+        url: samber/cc-skills-golang
+        path: skills/golang-spf13-viper

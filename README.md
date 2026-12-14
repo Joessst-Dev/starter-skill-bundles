@@ -10,6 +10,7 @@ fgk supports.
 | [`go-starter`](#go-starter) | Go services and CLIs |
 | [`java-starter`](#java-starter) | Plain Java projects with Maven or Gradle |
 | [`go-webapi-starter`](#go-webapi-starter) | Add-on to `go-starter`: HTTP APIs with Fiber v3 |
+| [`go-cli-starter`](#go-cli-starter) | Add-on to `go-starter`: command-line tools with Cobra and Viper |
 | [`spring-boot-starter`](#spring-boot-starter) | Add-on to `java-starter`: Spring Boot 4 applications |
 | [`go-postgres-starter`](#go-postgres-starter) | Add-on to `go-starter`: PostgreSQL with pgx, sqlc and goose |
 | [`spring-boot-postgres-starter`](#spring-boot-postgres-starter) | Add-on to `spring-boot-starter`: PostgreSQL with Spring Data JPA and Flyway |
@@ -30,6 +31,10 @@ fgk bundle install java-starter -p ~/code/new-app
 # a web API: the language bundle, then its add-on
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -p ~/code/new-api
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-api
+
+# a command-line tool: the language bundle, then its add-on
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -p ~/code/new-tool
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-cli-starter -p ~/code/new-tool
 
 # a Spring Boot app with PostgreSQL: language, framework, database
 fgk bundle install Joessst-Dev/starter-skill-bundles#java-starter -p ~/code/new-app
@@ -87,6 +92,18 @@ Install it on top of [`go-starter`](#go-starter).
 > **Note:** no Fiber skill from a well-known source exists yet, so the Fiber guidance lives in `fiber-conventions`.
 > The database skill `golang-database` moved to [`go-postgres-starter`](#go-postgres-starter).
 
+## go-cli-starter
+
+Install it on top of [`go-starter`](#go-starter).
+
+| Skill | Source |
+|-------|--------|
+| `cobra-conventions`: Cobra and Viper rules (command/service layering, the command tree built in `internal/cli` instead of `init()`, flags and arguments, exit codes mapped in one place, stdout for results and stderr for the rest, `--output json`, project defaults, definition of done, skill routing); builds on `go-conventions` | [this repository](skills/cobra-conventions/SKILL.md) |
+| `golang-cli`, `golang-spf13-cobra`, `golang-spf13-viper` | [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang) |
+
+> **Note:** `golang-cli` registers commands in `init()` and uses the global `viper`. `cobra-conventions` overrides
+> that: the tree is built by `NewRootCommand` with its own `viper.New()`, so tests get a fresh, isolated tree.
+
 ## spring-boot-starter
 
 Install it on top of [`java-starter`](#java-starter).
@@ -103,7 +120,8 @@ Install it on top of [`java-starter`](#java-starter).
 
 ## go-postgres-starter
 
-Install it on top of [`go-starter`](#go-starter), and after [`go-webapi-starter`](#go-webapi-starter) if you use it.
+Install it on top of [`go-starter`](#go-starter), and after [`go-webapi-starter`](#go-webapi-starter) or
+[`go-cli-starter`](#go-cli-starter) if you use one.
 
 | Skill | Source |
 |-------|--------|
