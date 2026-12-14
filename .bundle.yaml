@@ -113,9 +113,6 @@ bundles:
     skills:
       - name: fiber-conventions
         path: skills/fiber-conventions
-      - name: golang-database
-        url: samber/cc-skills-golang
-        path: skills/golang-database
       - name: golang-observability
         url: samber/cc-skills-golang
         path: skills/golang-observability
@@ -142,9 +139,37 @@ bundles:
       - name: spring-observability
         url: github/awesome-copilot
         path: skills/spring-observability
-      - name: java-hibernate-jpa
-        url: github/awesome-copilot
-        path: skills/java-hibernate-jpa
       - name: spring-boot-4-migration
         url: github/awesome-copilot
         path: skills/spring-boot-4-migration
+  - name: go-postgres-starter
+    description: Add-on to go-starter for PostgreSQL with pgx, sqlc and goose
+    skills:
+      - name: go-postgres-conventions
+        path: skills/go-postgres-conventions
+      - name: golang-database
+        url: samber/cc-skills-golang
+        path: skills/golang-database
+      - name: supabase-postgres-best-practices
+        url: supabase/agent-skills
+        path: skills/supabase-postgres-best-practices
+      - name: postgresql-table-design
+        url: wshobson/agents
+        path: plugins/database-design/skills/postgresql-table-design
+  - name: spring-boot-postgres-starter
+    description: Add-on to spring-boot-starter for PostgreSQL with Spring Data JPA and Flyway
+    skills:
+      - name: spring-boot-postgres-conventions
+        path: skills/spring-boot-postgres-conventions
+      - name: java-hibernate-jpa
+        url: github/awesome-copilot
+        path: skills/java-hibernate-jpa
+      - name: 313-frameworks-spring-db-migrations-flyway
+        url: jabrena/plinth
+        path: skills/313-frameworks-spring-db-migrations-flyway
+      - name: supabase-postgres-best-practices
+        url: supabase/agent-skills
+        path: skills/supabase-postgres-best-practices
+      - name: postgresql-table-design
+        url: wshobson/agents
+        path: plugins/database-design/skills/postgresql-table-design

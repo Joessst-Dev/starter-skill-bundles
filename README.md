@@ -11,8 +11,11 @@ fgk supports.
 | [`java-starter`](#java-starter) | Plain Java projects with Maven or Gradle |
 | [`go-webapi-starter`](#go-webapi-starter) | Add-on to `go-starter`: HTTP APIs with Fiber v3 |
 | [`spring-boot-starter`](#spring-boot-starter) | Add-on to `java-starter`: Spring Boot 4 applications |
+| [`go-postgres-starter`](#go-postgres-starter) | Add-on to `go-starter`: PostgreSQL with pgx, sqlc and goose |
+| [`spring-boot-postgres-starter`](#spring-boot-postgres-starter) | Add-on to `spring-boot-starter`: PostgreSQL with Spring Data JPA and Flyway |
 
-The add-on bundles hold only the framework skills. Install the language bundle first, then the add-on.
+The add-on bundles hold only the skills of a framework or a database. Install the bundle they build on first, then
+the add-on.
 
 ## Usage
 
@@ -28,6 +31,11 @@ fgk bundle install java-starter -p ~/code/new-app
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -p ~/code/new-api
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-api
 
+# a Spring Boot app with PostgreSQL: language, framework, database
+fgk bundle install Joessst-Dev/starter-skill-bundles#java-starter -p ~/code/new-app
+fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-starter -p ~/code/new-app
+fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-postgres-starter -p ~/code/new-app
+
 # see what a bundle contains
 fgk bundle show Joessst-Dev/starter-skill-bundles#go-starter
 ```
@@ -35,9 +43,10 @@ fgk bundle show Joessst-Dev/starter-skill-bundles#go-starter
 Skills are not pinned: they install at the newest upstream version. Skills added to a bundle later are
 installed by installing the bundle again.
 
-Skills that declare a version (`samber/cc-skills-golang` and the conventions skills here) are tracked by
-version. The Ginkgo and `github/awesome-copilot` skills (the Java and Spring ones) declare none, so fgk installs them **untracked**
-unless told otherwise. To get updates for them too, track them by content hash:
+Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth` and the
+conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring ones) and
+`wshobson/agents` (`postgresql-table-design`) skills declare none, so fgk installs them **untracked** unless told
+otherwise. To get updates for them too, track them by content hash:
 
 ```sh
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -t hash   # at install time
@@ -73,9 +82,10 @@ Install it on top of [`go-starter`](#go-starter).
 | Skill | Source |
 |-------|--------|
 | `fiber-conventions`: Fiber v3 rules (handler/service/repository layering, RFC 9457 errors through one error handler, validation, OpenAPI, project defaults, definition of done, skill routing); builds on `go-conventions` | [this repository](skills/fiber-conventions/SKILL.md) |
-| `golang-database`, `golang-observability`, `golang-dependency-injection` | [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang) |
+| `golang-observability`, `golang-dependency-injection` | [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang) |
 
 > **Note:** no Fiber skill from a well-known source exists yet, so the Fiber guidance lives in `fiber-conventions`.
+> The database skill `golang-database` moved to [`go-postgres-starter`](#go-postgres-starter).
 
 ## spring-boot-starter
 
@@ -85,10 +95,45 @@ Install it on top of [`java-starter`](#java-starter).
 |-------|--------|
 | `spring-boot-conventions`: Spring Boot rules (controller/service/repository layering, RFC 9457 `ProblemDetail` errors from one advice, validation, configuration, project defaults, definition of done, skill routing); builds on `java-conventions` | [this repository](skills/spring-boot-conventions/SKILL.md) |
 | `java-springboot`, `create-spring-boot-java-project`, `spring-boot-testing`, `spring-security` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
-| `spring-observability`, `java-hibernate-jpa`, `spring-boot-4-migration` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
+| `spring-observability`, `spring-boot-4-migration` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
 
 > **Note:** `spring-observability` mentions an optional third-party developer console (BootUI) and how to install
-> its skill. It asks for consent first and is meant for local profiles only.
+> its skill. It asks for consent first and is meant for local profiles only. The JPA skill `java-hibernate-jpa` moved
+> to [`spring-boot-postgres-starter`](#spring-boot-postgres-starter).
+
+## go-postgres-starter
+
+Install it on top of [`go-starter`](#go-starter), and after [`go-webapi-starter`](#go-webapi-starter) if you use it.
+
+| Skill | Source |
+|-------|--------|
+| `go-postgres-conventions`: PostgreSQL rules (sqlc queries behind feature repositories, error mapping, transactions owned by the service, goose migrations with expand/contract, project defaults, definition of done, skill routing); builds on `go-conventions` | [this repository](skills/go-postgres-conventions/SKILL.md) |
+| `golang-database` | [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang) |
+| `supabase-postgres-best-practices` | [supabase/agent-skills](https://github.com/supabase/agent-skills) |
+| `postgresql-table-design` | [wshobson/agents](https://github.com/wshobson/agents) |
+
+> **Note:** no sqlc or goose skill from a well-known source exists yet, so those rules live in
+> `go-postgres-conventions`. `golang-database` suggests golang-migrate; the conventions skill overrides it with goose.
+
+## spring-boot-postgres-starter
+
+Install it on top of [`spring-boot-starter`](#spring-boot-starter).
+
+| Skill | Source |
+|-------|--------|
+| `spring-boot-postgres-conventions`: PostgreSQL rules (JPA entities and repositories per aggregate, transactions on services, no N+1, constraint violations as domain exceptions, Flyway migrations with expand/contract, project defaults, definition of done, skill routing); builds on `spring-boot-conventions` | [this repository](skills/spring-boot-postgres-conventions/SKILL.md) |
+| `java-hibernate-jpa` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
+| `313-frameworks-spring-db-migrations-flyway` | [jabrena/plinth](https://github.com/jabrena/plinth) |
+| `supabase-postgres-best-practices` | [supabase/agent-skills](https://github.com/supabase/agent-skills) |
+| `postgresql-table-design` | [wshobson/agents](https://github.com/wshobson/agents) |
+
+> **Note:** the Flyway skill from plinth runs `./mvnw` in its checks; in a Gradle project, use `./gradlew check`.
+
+**About the shared PostgreSQL skills:** `supabase-postgres-best-practices` is general Postgres advice despite its name;
+skip its Supabase-specific notes outside Supabase. Its frontmatter version lags behind its changelog, so track it by
+content hash (`fgk track hash supabase-postgres-best-practices`) to get every update. Users who installed
+`golang-database` or `java-hibernate-jpa` with an older version of a web add-on keep them; reinstalling the web add-on
+no longer adds them.
 
 ## Changing the bundles
 
@@ -112,4 +157,4 @@ moves upstream is noticed.
 ## License
 
 The skills in this repository are licensed under [MIT](LICENSE). The external skills keep the licenses of their
-repositories (all MIT at the time of writing; `fgk license <skill>` shows them).
+repositories (MIT, and Apache-2.0 for `jabrena/plinth`, at the time of writing; `fgk license <skill>` shows them).
