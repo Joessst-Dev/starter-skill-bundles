@@ -1,7 +1,7 @@
 ---
 name: go-postgres-conventions
 description: 'House conventions for PostgreSQL in Go with pgx, sqlc and goose: repository shape, transactions, error mapping, migrations, project defaults, the definition of done and which bundled skill to load. Builds on go-conventions. Use when writing, reviewing or testing SQL, sqlc queries, goose migrations or repositories in a Go project, or adding a database to a Go service.'
-version: 0.1.1
+version: 0.2.0
 ---
 
 # Go + PostgreSQL conventions
@@ -128,4 +128,5 @@ check is still failing.
 | Slow queries, `EXPLAIN`, missing indexes, locking, connection limits, row-level security | `supabase-postgres-best-practices` |
 | The HTTP layer on top of the repositories | `fiber-conventions` (bundle `go-webapi-starter`) |
 | The commands of a CLI on top of the repositories | `cobra-conventions` (bundle `go-cli-starter`) |
+| Server-rendered pages with templ and htmx on top of the repositories | `templ-htmx-conventions` (bundle `go-htmx-starter`) |
 | Everything else: naming, errors, tests, linting, concurrency | see the routing table of `go-conventions` |

@@ -1,7 +1,7 @@
 ---
 name: fiber-conventions
 description: 'House conventions for Go HTTP APIs with Fiber v3: handler/service/repository layering, RFC 9457 errors through one error handler, validation, OpenAPI, Fiber project defaults, the definition of done and which bundled skill to load. Builds on go-conventions. Use when writing, reviewing or testing Fiber handlers, routes or middleware, or starting a new Go web API.'
-version: 0.2.0
+version: 0.3.0
 ---
 
 # Fiber conventions
@@ -115,4 +115,5 @@ check is still failing.
 | SQL, pgx, sqlc, migrations, repositories | `go-postgres-conventions` (bundle `go-postgres-starter`) |
 | Logging, metrics, tracing, profiling | `golang-observability` |
 | Wiring handlers, services and repositories | `golang-dependency-injection` |
+| HTML pages with templ and htmx | `templ-htmx-conventions` (bundle `go-htmx-starter`) |
 | Everything else: naming, errors, tests, linting, security, concurrency | see the routing table of `go-conventions` |

@@ -12,6 +12,7 @@ fgk supports.
 | [`typescript-starter`](#typescript-starter) | TypeScript projects with npm, ESLint and Vitest |
 | [`go-webapi-starter`](#go-webapi-starter) | Extends `go-starter`: HTTP APIs with Fiber v3 |
 | [`go-cli-starter`](#go-cli-starter) | Extends `go-starter`: command-line tools with Cobra and Viper |
+| [`go-htmx-starter`](#go-htmx-starter) | Extends `go-webapi-starter`: server-rendered pages with templ, htmx and templUI |
 | [`spring-boot-starter`](#spring-boot-starter) | Extends `java-starter`: Spring Boot 4 applications |
 | [`go-postgres-starter`](#go-postgres-starter) | Extends `go-starter`: PostgreSQL with pgx, sqlc and goose |
 | [`spring-boot-postgres-starter`](#spring-boot-postgres-starter) | Extends `spring-boot-starter`: PostgreSQL with Spring Data JPA and Flyway |
@@ -20,7 +21,7 @@ fgk supports.
 
 The framework and database bundles extend the bundle they build on: they list only the skills of a framework or a
 database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter` brings
-`spring-boot-starter` and `java-starter` with it. Inheritance needs faehigkeiten 0.7.0 or later.
+`spring-boot-starter` and `java-starter` with it, and `go-htmx-starter` brings `go-webapi-starter` and `go-starter`. Inheritance needs faehigkeiten 0.7.0 or later.
 `frontend-design-starter` stands alone: it is not tied to a language, so install it next to any of the others.
 
 ```mermaid
@@ -28,6 +29,7 @@ flowchart BT
     goStarter["go-starter"]
     goWebapi["go-webapi-starter"] --> goStarter
     goCli["go-cli-starter"] --> goStarter
+    goHtmx["go-htmx-starter"] --> goWebapi
     goPostgres["go-postgres-starter"] --> goStarter
     javaStarter["java-starter"]
     springBoot["spring-boot-starter"] --> javaStarter
@@ -63,8 +65,8 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#go-postgres-starter -p ~/co
 fgk bundle install Joessst-Dev/starter-skill-bundles#angular-starter -p ~/code/new-frontend
 fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-frontend
 
-# a server-rendered Go web app styled with Tailwind: add the standalone design bundle
-fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-site
+# a server-rendered Go web app with templ and htmx, styled with Tailwind: go-starter, Fiber, templ/htmx and the design bundle
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-htmx-starter -p ~/code/new-site
 fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-site
 
 # see what a bundle contains; FROM shows the bundle each skill is inherited from
@@ -77,7 +79,7 @@ installed by installing the bundle again.
 Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth`, `angular/skills`
 and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
 ones), `wshobson/agents` (`postgresql-table-design`, the design, TypeScript and Nx skills), `anthropics/skills`,
-`nrwl/nx-ai-agents-config` and `danielsogl/skills` skills declare none, so fgk installs them **untracked** unless told
+`nrwl/nx-ai-agents-config`, `danielsogl/skills` and `gopherguides/gopher-ai` (`htmx`, `templui`) skills declare none, so fgk installs them **untracked** unless told
 otherwise. To get updates for them too, track them by content hash:
 
 ```sh
@@ -137,6 +139,24 @@ Extends [`go-starter`](#go-starter) and installs all its skills, plus:
 
 > **Note:** `golang-cli` registers commands in `init()` and uses the global `viper`. `cobra-conventions` overrides
 > that: the tree is built by `NewRootCommand` with its own `viper.New()`, so tests get a fresh, isolated tree.
+
+## go-htmx-starter
+
+Extends [`go-webapi-starter`](#go-webapi-starter), and through it [`go-starter`](#go-starter), and installs all their
+skills, plus the ones below. For Tailwind and the design rules, install
+[`frontend-design-starter`](#frontend-design-starter) next to it.
+
+| Skill | Source |
+|-------|--------|
+| `templ-htmx-conventions`: templ and htmx rules (a views layer of templ components that never see `fiber.Ctx`, one URL for the full page and the htmx fragment, progressive enhancement, `422` form re-render, `HX-Location` and `303` redirects, errors through the one Fiber error handler, safe templ output and CSRF, templ as a Go tool with committed generated code, htmx served from the binary, project defaults, definition of done, skill routing); builds on `fiber-conventions` | [this repository](skills/templ-htmx-conventions/SKILL.md) |
+| `htmx`, `templui` | [gopherguides/gopher-ai](https://github.com/gopherguides/gopher-ai/tree/develop/plugins/go-web/skills) |
+
+> **Note:** no templ skill from a well-known source exists yet, so the templ rules live in `templ-htmx-conventions`.
+> The `htmx` and `templui` examples are written for Echo and pass `echo.Context` into components; the conventions skill
+> maps them to Fiber and passes view models instead. `htmx` loads its extensions from a CDN; the conventions skill
+> serves htmx from the binary instead. `templui` covers templUI v1 and shadcn-templ v2, installs their CLIs with
+> `go install`, and sends full app generation to a `goilerplate` skill, which is not part of this bundle. Neither skill
+> declares a version; install the bundle with `-t hash` to get their updates.
 
 ## spring-boot-starter
 
@@ -213,7 +233,7 @@ rules, install [`frontend-design-starter`](#frontend-design-starter) next to it.
 ## frontend-design-starter
 
 A standalone bundle: it extends no other bundle and covers no language. Install it next to the bundle of the backend or
-framework that renders the pages (Go templates or templ, Thymeleaf, Angular with `angular-starter`, another
+framework that renders the pages (templ with `go-htmx-starter`, Thymeleaf, Angular with `angular-starter`, another
 JavaScript app).
 
 | Skill | Source |
@@ -252,5 +272,5 @@ moves upstream is noticed.
 ## License
 
 The skills in this repository are licensed under [MIT](LICENSE). The external skills keep the licenses of their
-repositories (MIT, and Apache-2.0 for `jabrena/plinth` and `anthropics/skills`, at the time of writing;
+repositories (MIT, including `gopherguides/gopher-ai`, and Apache-2.0 for `jabrena/plinth` and `anthropics/skills`, at the time of writing;
 `fgk license <skill>` shows them).
