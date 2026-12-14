@@ -271,3 +271,16 @@ bundles:
       - name: ngrx-signals
         url: danielsogl/skills
         path: skills/ngrx-signals
+  - name: go-htmx-starter
+    description: Extends go-webapi-starter for server-rendered pages with templ and htmx
+    extends:
+      - go-webapi-starter
+    skills:
+      - name: templ-htmx-conventions
+        path: skills/templ-htmx-conventions
+      - name: htmx
+        url: gopherguides/gopher-ai
+        path: plugins/go-web/skills/htmx
+      - name: templui
+        url: gopherguides/gopher-ai
+        path: plugins/go-web/skills/templui
