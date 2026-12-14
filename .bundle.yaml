@@ -109,7 +109,9 @@ bundles:
         url: github/awesome-copilot
         path: skills/java-upgrade
   - name: go-webapi-starter
-    description: Add-on to go-starter for HTTP APIs with Fiber v3
+    description: Extends go-starter for HTTP APIs with Fiber v3
+    extends:
+      - go-starter
     skills:
       - name: fiber-conventions
         path: skills/fiber-conventions
@@ -120,7 +122,9 @@ bundles:
         url: samber/cc-skills-golang
         path: skills/golang-dependency-injection
   - name: spring-boot-starter
-    description: Add-on to java-starter for Spring Boot 4 applications
+    description: Extends java-starter for Spring Boot 4 applications
+    extends:
+      - java-starter
     skills:
       - name: spring-boot-conventions
         path: skills/spring-boot-conventions
@@ -143,7 +147,9 @@ bundles:
         url: github/awesome-copilot
         path: skills/spring-boot-4-migration
   - name: go-postgres-starter
-    description: Add-on to go-starter for PostgreSQL with pgx, sqlc and goose
+    description: Extends go-starter for PostgreSQL with pgx, sqlc and goose
+    extends:
+      - go-starter
     skills:
       - name: go-postgres-conventions
         path: skills/go-postgres-conventions
@@ -157,7 +163,9 @@ bundles:
         url: wshobson/agents
         path: plugins/database-design/skills/postgresql-table-design
   - name: spring-boot-postgres-starter
-    description: Add-on to spring-boot-starter for PostgreSQL with Spring Data JPA and Flyway
+    description: Extends spring-boot-starter for PostgreSQL with Spring Data JPA and Flyway
+    extends:
+      - spring-boot-starter
     skills:
       - name: spring-boot-postgres-conventions
         path: skills/spring-boot-postgres-conventions
@@ -174,7 +182,9 @@ bundles:
         url: wshobson/agents
         path: plugins/database-design/skills/postgresql-table-design
   - name: go-cli-starter
-    description: Add-on to go-starter for command-line tools with Cobra and Viper
+    description: Extends go-starter for command-line tools with Cobra and Viper
+    extends:
+      - go-starter
     skills:
       - name: cobra-conventions
         path: skills/cobra-conventions
