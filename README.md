@@ -14,10 +14,12 @@ fgk supports.
 | [`spring-boot-starter`](#spring-boot-starter) | Extends `java-starter`: Spring Boot 4 applications |
 | [`go-postgres-starter`](#go-postgres-starter) | Extends `go-starter`: PostgreSQL with pgx, sqlc and goose |
 | [`spring-boot-postgres-starter`](#spring-boot-postgres-starter) | Extends `spring-boot-starter`: PostgreSQL with Spring Data JPA and Flyway |
+| [`frontend-design-starter`](#frontend-design-starter) | Standalone: frontend design with Tailwind CSS v4, accessibility and visual checks |
 
 The framework and database bundles extend the bundle they build on: they list only the skills of a framework or a
 database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter` brings
 `spring-boot-starter` and `java-starter` with it. Inheritance needs faehigkeiten 0.7.0 or later.
+`frontend-design-starter` stands alone: it is not tied to a language, so install it next to any of the others.
 
 ```mermaid
 flowchart BT
@@ -28,6 +30,7 @@ flowchart BT
     javaStarter["java-starter"]
     springBoot["spring-boot-starter"] --> javaStarter
     springBootPostgres["spring-boot-postgres-starter"] --> springBoot
+    frontendDesign["frontend-design-starter"]
 ```
 
 An arrow points from a bundle to the bundle it extends. Installing a bundle installs every bundle above it as well.
@@ -52,6 +55,10 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-postgres-starte
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-api
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-postgres-starter -p ~/code/new-api
 
+# a server-rendered Go web app styled with Tailwind: add the standalone design bundle
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-site
+fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-site
+
 # see what a bundle contains; FROM shows the bundle each skill is inherited from
 fgk bundle show Joessst-Dev/starter-skill-bundles#go-webapi-starter
 ```
@@ -60,9 +67,9 @@ Skills are not pinned: they install at the newest upstream version. Skills added
 installed by installing the bundle again.
 
 Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth` and the
-conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring ones) and
-`wshobson/agents` (`postgresql-table-design`) skills declare none, so fgk installs them **untracked** unless told
-otherwise. To get updates for them too, track them by content hash:
+conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring ones),
+`wshobson/agents` (`postgresql-table-design` and the design skills) and `anthropics/skills` skills declare none, so
+fgk installs them **untracked** unless told otherwise. To get updates for them too, track them by content hash:
 
 ```sh
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-starter -t hash   # at install time
@@ -165,6 +172,24 @@ content hash (`fgk track hash supabase-postgres-best-practices`) to get every up
 `golang-database` or `java-hibernate-jpa` with an older version of a web add-on keep them; reinstalling the web add-on
 no longer adds them.
 
+## frontend-design-starter
+
+A standalone bundle: it extends no other bundle and covers no language. Install it next to the bundle of the backend or
+framework that renders the pages (Go templates or templ, Thymeleaf, a JavaScript app).
+
+| Skill | Source |
+|-------|--------|
+| `frontend-design-conventions`: house rules for design work with Tailwind CSS v4 (design direction first, tokens in one `@theme` block, no arbitrary values or `@apply` component classes, mobile first, dark mode through tokens, WCAG 2.2 AA, project defaults, definition of done with screenshots, keyboard pass and axe check, skill routing) | [this repository](skills/frontend-design-conventions/SKILL.md) |
+| `frontend-design`, `webapp-testing` | [anthropics/skills](https://github.com/anthropics/skills) |
+| `tailwind-design-system`, `visual-design-foundations`, `design-system-patterns`, `responsive-design` | [wshobson/agents](https://github.com/wshobson/agents) |
+| `accessibility-compliance`, `wcag-audit-patterns`, `interaction-design` | [wshobson/agents](https://github.com/wshobson/agents) |
+
+> **Note:** `webapp-testing` drives the running app with Python Playwright and ships a helper script
+> (`scripts/with_server.py`) that starts the dev-server command it is given. It needs Python and Playwright:
+> `pip install playwright && playwright install chromium`. None of the external skills here declare a version; install
+> the bundle with `-t hash` to get their updates. Claude Code's `frontend-design` plugin ships the same skill under the
+> namespaced name `frontend-design:frontend-design`; there is no need to install both.
+
 ## Changing the bundles
 
 The bundles are defined in [`.bundle.yaml`](.bundle.yaml). Change it with `fgk bundle repo` rather than by hand:
@@ -188,4 +213,5 @@ moves upstream is noticed.
 ## License
 
 The skills in this repository are licensed under [MIT](LICENSE). The external skills keep the licenses of their
-repositories (MIT, and Apache-2.0 for `jabrena/plinth`, at the time of writing; `fgk license <skill>` shows them).
+repositories (MIT, and Apache-2.0 for `jabrena/plinth` and `anthropics/skills`, at the time of writing;
+`fgk license <skill>` shows them).

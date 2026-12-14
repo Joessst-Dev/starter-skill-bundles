@@ -197,3 +197,35 @@ bundles:
       - name: golang-spf13-viper
         url: samber/cc-skills-golang
         path: skills/golang-spf13-viper
+  - name: frontend-design-starter
+    description: Standalone starter skills for frontend design with Tailwind CSS v4; install it next to any other bundle
+    skills:
+      - name: frontend-design-conventions
+        path: skills/frontend-design-conventions
+      - name: frontend-design
+        url: anthropics/skills
+        path: skills/frontend-design
+      - name: tailwind-design-system
+        url: wshobson/agents
+        path: plugins/frontend-mobile-development/skills/tailwind-design-system
+      - name: visual-design-foundations
+        url: wshobson/agents
+        path: plugins/ui-design/skills/visual-design-foundations
+      - name: design-system-patterns
+        url: wshobson/agents
+        path: plugins/ui-design/skills/design-system-patterns
+      - name: responsive-design
+        url: wshobson/agents
+        path: plugins/ui-design/skills/responsive-design
+      - name: accessibility-compliance
+        url: wshobson/agents
+        path: plugins/ui-design/skills/accessibility-compliance
+      - name: wcag-audit-patterns
+        url: wshobson/agents
+        path: plugins/accessibility-compliance/skills/wcag-audit-patterns
+      - name: interaction-design
+        url: wshobson/agents
+        path: plugins/ui-design/skills/interaction-design
+      - name: webapp-testing
+        url: anthropics/skills
+        path: skills/webapp-testing
