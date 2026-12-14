@@ -300,3 +300,26 @@ bundles:
       - name: kafka-streams-programming
         url: confluentinc/agent-skills
         path: skills/kafka-streams-programming
+  - name: terraform-starter
+    description: Starter skills for Terraform infrastructure code (tflint, trivy, terraform test)
+    skills:
+      - name: terraform-conventions
+        path: skills/terraform-conventions
+      - name: terraform-style-guide
+        url: hashicorp/agent-skills
+        path: plugins/terraform/skills/terraform-style-guide
+      - name: terraform-test
+        url: hashicorp/agent-skills
+        path: plugins/terraform/skills/terraform-test
+      - name: refactor-module
+        url: hashicorp/agent-skills
+        path: plugins/terraform/skills/refactor-module
+      - name: terraform-search-import
+        url: hashicorp/agent-skills
+        path: plugins/terraform/skills/terraform-search-import
+      - name: terraform-skill
+        url: antonbabenko/terraform-skill
+        path: skills/terraform-skill
+      - name: terraform-module-library
+        url: wshobson/agents
+        path: plugins/cloud-infrastructure/skills/terraform-module-library
