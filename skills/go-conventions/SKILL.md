@@ -1,7 +1,7 @@
 ---
 name: go-conventions
-description: 'House conventions for Go code: readable names, at most 2 nesting levels, functions under 80 lines, project defaults, the definition of done and which bundled skill to load for which topic. Use when writing, reviewing or refactoring Go code, or starting a new Go project.'
-version: 0.1.0
+description: 'House conventions for Go code: readable names, at most 2 nesting levels, functions under 80 lines, tests in given/when/then blocks, project defaults, the definition of done and which bundled skill to load for which topic. Use when writing, reviewing or refactoring Go code or tests, or starting a new Go project.'
+version: 0.2.0
 ---
 
 # Go conventions
@@ -81,6 +81,35 @@ smaller functions, each doing one step. Do not grow an existing function past 80
 
 Ginkgo container closures (`Describe`, `Context`, `When`, `It`) are test structure, not control flow,
 and do not count as nesting. Control flow inside them follows the same rules.
+
+**Tests have a given, a when and a then block.** Every test body is split into three blocks, in this
+order, each starting with its comment on its own line and separated by a blank line:
+
+- `// given`: the setup: inputs, fakes and the object under test.
+- `// when`: exactly the one call being tested, its outcome stored in a descriptive name.
+- `// then`: the assertions, and nothing else.
+
+```go
+func TestMissingItems_ReportsSKUsWithoutStock(t *testing.T) {
+    // given
+    order := Order{Items: []Item{{SKU: "apple", Quantity: 3}}}
+    stock := map[string]int{"apple": 1}
+
+    // when
+    missing := missingItems(order, stock)
+
+    // then
+    assert.Equal(t, []string{"apple"}, missing)
+}
+```
+
+- Leave out `// given` when there is nothing to set up. Never leave out `// when` or `// then`.
+- When the call and the assertion cannot be separated (`Expect(func() { … }).To(Panic())`), write one
+  `// when / then` block.
+- In a table-driven test the table is the given; the loop body or `t.Run` closure has `// when` and
+  `// then`.
+- In Ginkgo, setup in `BeforeEach` is the given of each `It`. The `It` body still marks `// when` and
+  `// then`, and `// given` for setup of its own.
 
 ## 3. Project defaults
 
