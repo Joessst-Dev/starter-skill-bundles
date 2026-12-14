@@ -19,6 +19,19 @@ The framework and database bundles extend the bundle they build on: they list on
 database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter` brings
 `spring-boot-starter` and `java-starter` with it. Inheritance needs faehigkeiten 0.7.0 or later.
 
+```mermaid
+flowchart BT
+    goStarter["go-starter"]
+    goWebapi["go-webapi-starter"] --> goStarter
+    goCli["go-cli-starter"] --> goStarter
+    goPostgres["go-postgres-starter"] --> goStarter
+    javaStarter["java-starter"]
+    springBoot["spring-boot-starter"] --> javaStarter
+    springBootPostgres["spring-boot-postgres-starter"] --> springBoot
+```
+
+An arrow points from a bundle to the bundle it extends. Installing a bundle installs every bundle above it as well.
+
 ## Usage
 
 ```sh
