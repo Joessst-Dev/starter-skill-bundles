@@ -1,0 +1,110 @@
+# Bundle file of a faehigkeiten bundle repository, see
+# https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories
+
+bundles:
+  - name: go-starter
+    description: Starter skills for Go projects
+    skills:
+      - name: go-conventions
+        path: skills/go-conventions
+      - name: golang-code-style
+        url: samber/cc-skills-golang
+        path: skills/golang-code-style
+      - name: golang-naming
+        url: samber/cc-skills-golang
+        path: skills/golang-naming
+      - name: golang-error-handling
+        url: samber/cc-skills-golang
+        path: skills/golang-error-handling
+      - name: golang-project-layout
+        url: samber/cc-skills-golang
+        path: skills/golang-project-layout
+      - name: golang-testing
+        url: samber/cc-skills-golang
+        path: skills/golang-testing
+      - name: golang-lint
+        url: samber/cc-skills-golang
+        path: skills/golang-lint
+      - name: golang-continuous-integration
+        url: samber/cc-skills-golang
+        path: skills/golang-continuous-integration
+      - name: golang-security
+        url: samber/cc-skills-golang
+        path: skills/golang-security
+      - name: golang-concurrency
+        url: samber/cc-skills-golang
+        path: skills/golang-concurrency
+      - name: golang-context
+        url: samber/cc-skills-golang
+        path: skills/golang-context
+      - name: golang-dependency-management
+        url: samber/cc-skills-golang
+        path: skills/golang-dependency-management
+      - name: golang-modernize
+        url: samber/cc-skills-golang
+        path: skills/golang-modernize
+      - name: overview
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/overview
+      - name: setup
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/setup
+      - name: writing-specs
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/writing-specs
+      - name: running
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/running
+      - name: debugging-failures
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/debugging-failures
+      - name: tables-and-dynamic-specs
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/tables-and-dynamic-specs
+      - name: timeouts-and-async
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/timeouts-and-async
+      - name: ci
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/ci
+      - name: parallelism
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/parallelism
+      - name: filtering
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/filtering
+      - name: ordering-and-flakes
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/ordering-and-flakes
+      - name: reporting
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/reporting
+      - name: decorators
+        url: onsi/ginkgo
+        path: plugins/ginkgo/skills/decorators
+  - name: java-starter
+    description: Starter skills for plain-Java projects (Maven/Gradle)
+    skills:
+      - name: java-conventions
+        path: skills/java-conventions
+      - name: java-development
+        url: github/awesome-copilot
+        path: skills/java-development
+      - name: java-junit
+        url: github/awesome-copilot
+        path: skills/java-junit
+      - name: java-testcontainers
+        url: github/awesome-copilot
+        path: skills/java-testcontainers
+      - name: java-docs
+        url: github/awesome-copilot
+        path: skills/java-docs
+      - name: java-debugging
+        url: github/awesome-copilot
+        path: skills/java-debugging
+      - name: java-diagnostics
+        url: github/awesome-copilot
+        path: skills/java-diagnostics
+      - name: java-upgrade
+        url: github/awesome-copilot
+        path: skills/java-upgrade

@@ -1,0 +1,19 @@
+name: Check bundles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Install faehigkeiten
+        run: go install github.com/Joessst-Dev/faehigkeiten/cmd/faehigkeiten@latest
+      - name: Check the bundle file
+        run: faehigkeiten bundle repo check
