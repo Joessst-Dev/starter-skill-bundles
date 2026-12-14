@@ -11,8 +11,10 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 
 | Path | What it is |
 |------|------------|
-| `.bundle.yaml` | The bundle file: the language bundles `go-starter`, `java-starter` and `typescript-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter`, `spring-boot-starter` and `angular-starter`, the `go-webapi-starter` add-on `go-htmx-starter` (templ and htmx), the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, the standalone `frontend-design-starter`, and their skills. Each add-on `extends` the bundle it builds on |
-| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `typescript-conventions`, `fiber-conventions`, `cobra-conventions`, `templ-htmx-conventions`, `spring-boot-conventions`, `angular-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`, `frontend-design-conventions`) |
+| `.bundle.yaml` | The bundle file: the language bundles `go-starter`, `java-starter` and `typescript-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter`, `spring-boot-starter` and `angular-starter`, the `go-webapi-starter` add-on `go-htmx-starter` (templ and htmx), the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, the Kafka add-on
+`spring-boot-kafka-starter`, the standalone `frontend-design-starter`, and their skills. Each add-on `extends` the bundle it builds on |
+| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `typescript-conventions`, `fiber-conventions`, `cobra-conventions`, `templ-htmx-conventions`, `spring-boot-conventions`, `angular-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`, `spring-boot-kafka-conventions`,
+`frontend-design-conventions`) |
 | `README.md` | User-facing list of the bundles and their skills |
 | `.github/workflows/check.yml` | CI: `faehigkeiten bundle repo check` |
 | `.faehigkeiten.lock.yaml` | Skills installed **for working on this repo** (not shipped). Restore them with `fgk install` |
@@ -36,13 +38,15 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
   `templ-htmx-conventions` with rendering and htmx rules in place of the HTTP API rules. They build on their language skill and
   do not repeat its rules. And for the database skills `go-postgres-conventions`
   and `spring-boot-postgres-conventions` (data access shape, schema and migrations, project defaults, definition of
-  done, skill routing), which build on the language and framework skills. `frontend-design-conventions` has its own
+  done, skill routing), which build on the language and framework skills, and for the message broker skill
+  `spring-boot-kafka-conventions` (producer and consumer shape, topics and schemas, project defaults, definition of
+  done, skill routing). `frontend-design-conventions` has its own
   five sections (design direction, Tailwind and styling rules, project defaults, definition of done, skill routing).
 - **Keep the house rules intact** unless the user asks to change them: descriptive names (only the idioms
   listed in the skill may be short), at most 2 nesting levels, and 80 lines as the refactoring signal.
 - **Keep docs in sync.** When a bundle's skills change, update its table in `README.md` and the
   "Which skill to load" table of its conventions skill (`<lang>-conventions`, `<framework>-conventions`,
-  `<…>-<db>-conventions` or `<topic>-conventions`).
+  `<…>-<db>-conventions`, `<…>-<broker>-conventions` or `<topic>-conventions`).
 - **Each bundle covers one language.** A new language gets a new bundle (`fgk bundle repo create`) and its
   own `<lang>-conventions` skill with the same five sections.
 - **A topic that is not tied to one language gets a standalone bundle**, `<topic>-starter` without `extends` (for
@@ -57,6 +61,9 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
   `spring-boot-postgres-starter`). It lists only the database skills and a `<lang or framework>-<db>-conventions`
   skill, and extends the bundle it builds on, so users install only the add-on. Its description starts with
   "Extends `<that bundle>`". Database skills belong there, not in the framework add-on.
+- **A message broker gets an add-on bundle the same way**, `<lang or framework>-<broker>-starter` (for example
+  `spring-boot-kafka-starter`) with a `<lang or framework>-<broker>-conventions` skill. Users who need a database and a
+  broker install both add-ons.
 
 ## Adding an external skill
 

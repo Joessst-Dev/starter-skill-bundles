@@ -284,3 +284,19 @@ bundles:
       - name: templui
         url: gopherguides/gopher-ai
         path: plugins/go-web/skills/templui
+  - name: spring-boot-kafka-starter
+    description: Extends spring-boot-starter for Apache Kafka with Spring Kafka, Avro and Schema Registry
+    extends:
+      - spring-boot-starter
+    skills:
+      - name: spring-boot-kafka-conventions
+        path: skills/spring-boot-kafka-conventions
+      - name: 314-frameworks-spring-kafka
+        url: jabrena/plinth
+        path: skills/314-frameworks-spring-kafka
+      - name: developing-kafka-java-client
+        url: confluentinc/agent-skills
+        path: skills/developing-kafka-java-client
+      - name: kafka-streams-programming
+        url: confluentinc/agent-skills
+        path: skills/kafka-streams-programming

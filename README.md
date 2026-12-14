@@ -16,12 +16,13 @@ fgk supports.
 | [`spring-boot-starter`](#spring-boot-starter) | Extends `java-starter`: Spring Boot 4 applications |
 | [`go-postgres-starter`](#go-postgres-starter) | Extends `go-starter`: PostgreSQL with pgx, sqlc and goose |
 | [`spring-boot-postgres-starter`](#spring-boot-postgres-starter) | Extends `spring-boot-starter`: PostgreSQL with Spring Data JPA and Flyway |
+| [`spring-boot-kafka-starter`](#spring-boot-kafka-starter) | Extends `spring-boot-starter`: Apache Kafka with Spring Kafka, Avro and Schema Registry |
 | [`angular-starter`](#angular-starter) | Extends `typescript-starter`: Angular apps with signals, OnPush, zoneless change detection, Nx and NgRx for complex state |
 | [`frontend-design-starter`](#frontend-design-starter) | Standalone: frontend design with Tailwind CSS v4, accessibility and visual checks |
 
 The framework and database bundles extend the bundle they build on: they list only the skills of a framework or a
-database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter` brings
-`spring-boot-starter` and `java-starter` with it, and `go-htmx-starter` brings `go-webapi-starter` and `go-starter`. Inheritance needs faehigkeiten 0.7.0 or later.
+database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter` and
+`spring-boot-kafka-starter` bring `spring-boot-starter` and `java-starter` with them, and `go-htmx-starter` brings `go-webapi-starter` and `go-starter`. Inheritance needs faehigkeiten 0.7.0 or later.
 `frontend-design-starter` stands alone: it is not tied to a language, so install it next to any of the others.
 
 ```mermaid
@@ -34,6 +35,7 @@ flowchart BT
     javaStarter["java-starter"]
     springBoot["spring-boot-starter"] --> javaStarter
     springBootPostgres["spring-boot-postgres-starter"] --> springBoot
+    springBootKafka["spring-boot-kafka-starter"] --> springBoot
     typescriptStarter["typescript-starter"]
     angular["angular-starter"] --> typescriptStarter
     frontendDesign["frontend-design-starter"]
@@ -57,6 +59,10 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#go-cli-starter -p ~/code/ne
 # a Spring Boot app with PostgreSQL: java-starter, spring-boot-starter and the database skills
 fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-postgres-starter -p ~/code/new-app
 
+# a Spring Boot app with PostgreSQL and Kafka: install both add-ons; the second only adds what the first lacks
+fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-postgres-starter -p ~/code/new-service
+fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-kafka-starter -p ~/code/new-service
+
 # a Go web API with PostgreSQL: install both; the second only adds what the first lacks
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-api
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-postgres-starter -p ~/code/new-api
@@ -76,8 +82,8 @@ fgk bundle show Joessst-Dev/starter-skill-bundles#go-webapi-starter
 Skills are not pinned: they install at the newest upstream version. Skills added to a bundle later are
 installed by installing the bundle again.
 
-Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth`, `angular/skills`
-and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
+Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth`, `angular/skills`,
+`confluentinc/agent-skills` and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
 ones), `wshobson/agents` (`postgresql-table-design`, the design, TypeScript and Nx skills), `anthropics/skills`,
 `nrwl/nx-ai-agents-config`, `danielsogl/skills` and `gopherguides/gopher-ai` (`htmx`, `templui`) skills declare none, so fgk installs them **untracked** unless told
 otherwise. To get updates for them too, track them by content hash:
@@ -207,6 +213,26 @@ skip its Supabase-specific notes outside Supabase. Its frontmatter version lags 
 content hash (`fgk track hash supabase-postgres-best-practices`) to get every update. Users who installed
 `golang-database` or `java-hibernate-jpa` with an older version of a web add-on keep them; reinstalling the web add-on
 no longer adds them.
+
+## spring-boot-kafka-starter
+
+Extends [`spring-boot-starter`](#spring-boot-starter), and through it [`java-starter`](#java-starter), and installs all
+their skills, plus the ones below. When the service also has a database, install
+[`spring-boot-postgres-starter`](#spring-boot-postgres-starter) as well.
+
+| Skill | Source |
+|-------|--------|
+| `spring-boot-kafka-conventions`: Kafka rules (thin publishers and listeners, aggregate id as key, no dropped send futures, idempotent consumers, one `DefaultErrorHandler` with dead-letter topics, the transactional outbox, topic naming, Avro schemas with `BACKWARD` compatibility registered by CI, project defaults, definition of done, skill routing); builds on `spring-boot-conventions` | [this repository](skills/spring-boot-kafka-conventions/SKILL.md) |
+| `314-frameworks-spring-kafka` | [jabrena/plinth](https://github.com/jabrena/plinth) |
+| `developing-kafka-java-client`, `kafka-streams-programming` | [confluentinc/agent-skills](https://github.com/confluentinc/agent-skills) |
+
+> **Note:** `314-frameworks-spring-kafka` serializes events as JSON and runs `./mvnw` in its checks. The conventions
+> skill uses Avro with Schema Registry in its place; in a Gradle project, use `./gradlew check`.
+> `developing-kafka-java-client` targets the plain Kafka clients: before it writes code, it asks three questions and
+> waits for a confirmation, and in a new project it scaffolds a plain-client application. In a Spring Boot app, the
+> conventions skill uses only its schema and serializer guidance. The `kafka-streams-programming` scripts create and
+> delete topics on a local or Confluent Cloud cluster (`teardown.sh` asks first and removes the local state
+> directory); `create-topics.sh --cloud` reads a `.env` file.
 
 ## angular-starter
 
