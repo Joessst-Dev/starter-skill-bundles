@@ -1,15 +1,15 @@
 ---
 name: go-postgres-conventions
 description: 'House conventions for PostgreSQL in Go with pgx, sqlc and goose: repository shape, transactions, error mapping, migrations, project defaults, the definition of done and which bundled skill to load. Builds on go-conventions. Use when writing, reviewing or testing SQL, sqlc queries, goose migrations or repositories in a Go project, or adding a database to a Go service.'
-version: 0.1.0
+version: 0.1.1
 ---
 
 # Go + PostgreSQL conventions
 
 These rules add to `go-conventions` for Go code that uses PostgreSQL, with [pgx](https://github.com/jackc/pgx),
 [sqlc](https://sqlc.dev) and [goose](https://github.com/pressly/goose). Everything in `go-conventions` still applies,
-and in a web API so does `fiber-conventions`. Where `golang-database` names other tools (sqlx, golang-migrate), this
-skill wins: the project uses sqlc and goose.
+and so does `fiber-conventions` in a web API or `cobra-conventions` in a CLI. Where `golang-database` names other tools
+(sqlx, golang-migrate), this skill wins: the project uses sqlc and goose.
 
 ## 1. Data access shape
 
@@ -101,7 +101,8 @@ sql:
 
 ## 4. Definition of done
 
-Run the checks of `go-conventions` section 4 (and `fiber-conventions` section 4 in a web API). On top of them:
+Run the checks of `go-conventions` section 4 (and section 4 of `fiber-conventions` in a web API or `cobra-conventions` in
+a CLI). On top of them:
 
 ```sh
 go tool sqlc diff        # no output means the generated code matches the queries
@@ -126,4 +127,5 @@ check is still failing.
 | Table design: types, keys, constraints, indexes, partitioning | `postgresql-table-design` |
 | Slow queries, `EXPLAIN`, missing indexes, locking, connection limits, row-level security | `supabase-postgres-best-practices` |
 | The HTTP layer on top of the repositories | `fiber-conventions` (bundle `go-webapi-starter`) |
+| The commands of a CLI on top of the repositories | `cobra-conventions` (bundle `go-cli-starter`) |
 | Everything else: naming, errors, tests, linting, concurrency | see the routing table of `go-conventions` |
