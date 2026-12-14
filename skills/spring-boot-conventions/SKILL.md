@@ -1,7 +1,7 @@
 ---
 name: spring-boot-conventions
 description: 'House conventions for Spring Boot 4 web applications: controller/service/repository layering, RFC 9457 ProblemDetail errors from one advice, validation, configuration, Spring Boot project defaults, the definition of done and which bundled skill to load. Builds on java-conventions. Use when writing, reviewing or testing Spring Boot controllers, services, repositories or configuration, or starting a new Spring Boot application.'
-version: 0.1.0
+version: 0.2.0
 ---
 
 # Spring Boot conventions
@@ -62,8 +62,7 @@ For a new project, or when one of these is missing:
   JDK of `java-conventions`, through the Maven or Gradle wrapper. Boot 4 web starter: `spring-boot-starter-webmvc`.
 - Typed configuration: `@ConfigurationProperties` records with `@Validated`, never `@Value` spread through the code.
   Secrets come from the environment, never from committed `application*.properties`.
-- Persistence: Spring Data JPA with Flyway migrations, `spring.jpa.hibernate.ddl-auto=validate` and
-  `spring.jpa.open-in-view=false`.
+- Persistence with PostgreSQL: install `spring-boot-postgres-starter` and follow `spring-boot-postgres-conventions`.
 - Logging through SLF4J with structured JSON logs in production (`logging.structured.format.console=ecs`).
 - Actuator with an allow-list (`management.endpoints.web.exposure.include=health,info,prometheus`, never `*`) and
   liveness/readiness probes (`management.endpoint.health.probes.enabled=true`).
@@ -76,8 +75,9 @@ Run the build of `java-conventions` section 4. On top of it:
 
 - Every controller has a `@WebMvcTest` with `MockMvcTester` and `@MockitoBean` services: the happy path, invalid
   input (`400` with a problem body) and each mapped exception.
-- Repositories and the full application are tested against a real database: `@DataJpaTest` or `@SpringBootTest`
-  with Testcontainers and `@ServiceConnection`. Integration tests (`*IT`) run through Failsafe in `./mvnw verify`.
+- Repositories and the full application are tested against a real database with Testcontainers and
+  `@ServiceConnection`, never H2. For PostgreSQL, see `spring-boot-postgres-conventions` section 4. Integration
+  tests (`*IT`) run through Failsafe in `./mvnw verify`.
 - Start the application once and call `/actuator/health` before you report a new service as finished.
 
 Do not skip, delete, `@Disabled` or weaken a failing test to make the build pass. If something cannot be fixed, say
@@ -92,6 +92,6 @@ so and say which check is still failing.
 | Test slices, MockMvcTester, Testcontainers in Spring tests | `spring-boot-testing` |
 | Authentication, authorization, CSRF/CORS | `spring-security` |
 | Actuator, metrics, tracing, logs | `spring-observability` |
-| Entity mapping, N+1 queries, lazy loading, locking | `java-hibernate-jpa` |
+| Entities, repositories, Flyway migrations, PostgreSQL | `spring-boot-postgres-conventions` (bundle `spring-boot-postgres-starter`) |
 | Moving from Spring Boot 3 to 4 | `spring-boot-4-migration` |
 | Everything else: plain JUnit, Javadoc, debugging, JDK upgrades | see the routing table of `java-conventions` |

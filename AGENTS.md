@@ -11,8 +11,8 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 
 | Path | What it is |
 |------|------------|
-| `.bundle.yaml` | The bundle file: the language bundles `go-starter` and `java-starter`, their add-ons `go-webapi-starter` and `spring-boot-starter`, and their skills |
-| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `fiber-conventions`, `spring-boot-conventions`) |
+| `.bundle.yaml` | The bundle file: the language bundles `go-starter` and `java-starter`, their framework add-ons `go-webapi-starter` and `spring-boot-starter`, the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, and their skills |
+| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `fiber-conventions`, `spring-boot-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`) |
 | `README.md` | User-facing list of the bundles and their skills |
 | `.github/workflows/check.yml` | CI: `faehigkeiten bundle repo check` |
 | `.faehigkeiten.lock.yaml` | Skills installed **for working on this repo** (not shipped). Restore them with `fgk install` |
@@ -31,16 +31,23 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
   sections (readable names, function/method shape, project defaults, definition of done, skill routing). A
   rule added to one usually belongs in the other. The same goes for the framework skills `fiber-conventions` and
   `spring-boot-conventions` (layering, HTTP API rules, project defaults, definition of done, skill routing). They
-  build on their language skill and do not repeat its rules.
+  build on their language skill and do not repeat its rules. And for the database skills `go-postgres-conventions`
+  and `spring-boot-postgres-conventions` (data access shape, schema and migrations, project defaults, definition of
+  done, skill routing), which build on the language and framework skills.
 - **Keep the house rules intact** unless the user asks to change them: descriptive names (only the idioms
   listed in the skill may be short), at most 2 nesting levels, and 80 lines as the refactoring signal.
 - **Keep docs in sync.** When a bundle's skills change, update its table in `README.md` and the
-  "Which skill to load" table of its conventions skill (`<lang>-conventions` or `<framework>-conventions`).
+  "Which skill to load" table of its conventions skill (`<lang>-conventions`, `<framework>-conventions` or
+  `<…>-<db>-conventions`).
 - **Each bundle covers one language.** A new language gets a new bundle (`fgk bundle repo create`) and its
   own `<lang>-conventions` skill with the same five sections.
 - **A framework gets an add-on bundle**, not a copy of the language bundle: it lists only the framework skills
   and a `<framework>-conventions` skill, and users install it after the language bundle. Its description starts
   with "Add-on to `<lang>-starter`".
+- **A database gets an add-on bundle too**, `<lang or framework>-<db>-starter` (for example
+  `spring-boot-postgres-starter`). It lists only the database skills and a `<lang or framework>-<db>-conventions`
+  skill, and users install it after the bundle it builds on. Its description starts with "Add-on to `<that bundle>`".
+  Database skills belong there, not in the framework add-on.
 
 ## Adding an external skill
 

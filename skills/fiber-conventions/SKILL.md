@@ -1,7 +1,7 @@
 ---
 name: fiber-conventions
 description: 'House conventions for Go HTTP APIs with Fiber v3: handler/service/repository layering, RFC 9457 errors through one error handler, validation, OpenAPI, Fiber project defaults, the definition of done and which bundled skill to load. Builds on go-conventions. Use when writing, reviewing or testing Fiber handlers, routes or middleware, or starting a new Go web API.'
-version: 0.1.0
+version: 0.2.0
 ---
 
 # Fiber conventions
@@ -18,7 +18,7 @@ Split every feature into three layers, each in its own file or package under `in
 |-------|------|-------------------|
 | handler | parse and validate the request, call the service, map the result and errors to HTTP | yes |
 | service | business rules, transactions | no: takes `context.Context` and plain types |
-| repository | database access (`golang-database`) | no |
+| repository | database access (`go-postgres-conventions` from `go-postgres-starter`) | no |
 
 Handlers hold no business logic, and services never see `fiber.Ctx`. Pass `c.Context()` down as the
 `context.Context`. Wire the layers with constructor injection in `cmd/api/main.go` (`golang-dependency-injection`).
@@ -101,8 +101,8 @@ Run the checks of `go-conventions` section 4. On top of them:
 - Every handler has tests that go through the app (`app.Test(httptest.NewRequest(…))`): the happy path, invalid
   input (`400`/`422` with a problem body) and each mapped service error. Use the app from `NewApp` with fake
   services, not a hand-built router.
-- Repositories are tested against a real database (Testcontainers or a test container from the Makefile), not
-  mocks.
+- Repositories are tested against a real database, not mocks. For PostgreSQL, see `go-postgres-conventions`
+  section 4.
 - Start the server once and call the health endpoint before you report a new service as finished.
 
 Do not skip, delete or weaken a failing test to make the run pass. If something cannot be fixed, say so and say which
@@ -112,7 +112,7 @@ check is still failing.
 
 | Topic | Skill |
 |-------|-------|
-| SQL, `database/sql`, pgx, sqlx, transactions, migrations | `golang-database` |
+| SQL, pgx, sqlc, migrations, repositories | `go-postgres-conventions` (bundle `go-postgres-starter`) |
 | Logging, metrics, tracing, profiling | `golang-observability` |
 | Wiring handlers, services and repositories | `golang-dependency-injection` |
 | Everything else: naming, errors, tests, linting, security, concurrency | see the routing table of `go-conventions` |
