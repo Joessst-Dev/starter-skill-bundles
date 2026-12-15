@@ -406,3 +406,26 @@ bundles:
       - name: alloydb-basics
         url: google/skills
         path: skills/cloud/alloydb-basics
+  - name: feature-planning-starter
+    description: Standalone starter skills for feature planning and requirements engineering (specs, acceptance criteria, implementation plans, domain glossary and ADRs); install it next to any other bundle
+    skills:
+      - name: feature-planning-conventions
+        path: skills/feature-planning-conventions
+      - name: feature-forge
+        url: Jeffallan/claude-skills
+        path: plugin/skills/feature-forge
+      - name: prd
+        url: github/awesome-copilot
+        path: skills/prd
+      - name: before-you-build
+        url: wshobson/agents
+        path: plugins/before-you-build/skills/before-you-build
+      - name: spec-miner
+        url: Jeffallan/claude-skills
+        path: plugin/skills/spec-miner
+      - name: writing-plans
+        url: obra/superpowers
+        path: skills/writing-plans
+      - name: domain-modeling
+        url: mattpocock/skills
+        path: skills/engineering/domain-modeling

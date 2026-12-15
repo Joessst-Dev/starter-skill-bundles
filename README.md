@@ -21,12 +21,13 @@ fgk supports.
 | [`angular-starter`](#angular-starter) | Extends `typescript-starter`: Angular apps with signals, OnPush, zoneless change detection, Nx and NgRx for complex state |
 | [`frontend-design-starter`](#frontend-design-starter) | Standalone: frontend design with Tailwind CSS v4, accessibility and visual checks |
 | [`google-cloud-starter`](#google-cloud-starter) | Standalone: Google Cloud with gcloud, IAM, Cloud Run, Cloud Build, GKE, observability and data services |
+| [`feature-planning-starter`](#feature-planning-starter) | Standalone: feature planning and requirements engineering with specs, acceptance criteria, implementation plans, a domain glossary and ADRs |
 
 The framework and database bundles extend the bundle they build on: they list only the skills of a framework or a
 database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter` and
 `spring-boot-kafka-starter` bring `spring-boot-starter` and `java-starter` with them, and `go-htmx-starter` brings `go-webapi-starter` and `go-starter`. Inheritance needs faehigkeiten 0.7.0 or later.
-`frontend-design-starter` and `google-cloud-starter` stand alone: they are not tied to a language, so install them next to
-any of the others.
+`frontend-design-starter`, `google-cloud-starter` and `feature-planning-starter` stand alone: they are not tied to a
+language, so install them next to any of the others.
 
 ```mermaid
 flowchart BT
@@ -44,6 +45,7 @@ flowchart BT
     terraformStarter["terraform-starter"]
     frontendDesign["frontend-design-starter"]
     googleCloud["google-cloud-starter"]
+    featurePlanning["feature-planning-starter"]
 ```
 
 An arrow points from a bundle to the bundle it extends. Installing a bundle installs every bundle above it as well.
@@ -87,6 +89,10 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#terraform-starter -p ~/code
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-service
 fgk bundle install Joessst-Dev/starter-skill-bundles#terraform-starter -p ~/code/new-service
 fgk bundle install Joessst-Dev/starter-skill-bundles#google-cloud-starter -p ~/code/new-service
+
+# plan features and write their requirements before coding, next to the language bundle
+fgk bundle install Joessst-Dev/starter-skill-bundles#typescript-starter -p ~/code/new-app
+fgk bundle install Joessst-Dev/starter-skill-bundles#feature-planning-starter -p ~/code/new-app
 
 # see what a bundle contains; FROM shows the bundle each skill is inherited from
 fgk bundle show Joessst-Dev/starter-skill-bundles#go-webapi-starter
@@ -340,6 +346,30 @@ a version.
 > `finding-google-skills` (it fetches Google's skill catalog at runtime and loads skills from it),
 > `cloud-trace-querying` (its scripts create a virtualenv and `pip install` on first run), and the Agent Platform,
 > Gemini, SecOps, Assured Workloads and TPU families. Add any of them with `fgk install google/skills <skill>`.
+
+## feature-planning-starter
+
+A standalone bundle: it extends no other bundle and covers no language. Install it next to the bundle of the code you
+plan. It covers the work before the code: finding out what to build, writing it down as testable requirements and
+planning the implementation in small, test-first tasks.
+
+| Skill | Source |
+|-------|--------|
+| `feature-planning-conventions`: house rules for feature planning (problem before solution, user stories with an outcome, EARS requirements and Given/When/Then acceptance criteria with IDs, measurable non-functional requirements, out of scope and open questions, the domain's words from `GLOSSARY.md`, vertical slices whose tasks name the criteria they cover, ADRs only for hard-to-reverse decisions, file locations under `docs/`, definition of done for a spec and a plan, skill routing) | [this repository](skills/feature-planning-conventions/SKILL.md) |
+| `feature-forge`, `spec-miner` | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) |
+| `prd` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
+| `before-you-build` | [wshobson/agents](https://github.com/wshobson/agents) |
+| `writing-plans` | [obra/superpowers](https://github.com/obra/superpowers) |
+| `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) |
+
+> **Note:** `prd` is a generic name and can collide with another skill of the same name. `prd`, `before-you-build`,
+> `writing-plans` and `domain-modeling` declare no version; install the bundle with `-t hash` to get their updates.
+> `writing-plans` points to other `superpowers:` skills (`executing-plans`, `subagent-driven-development`,
+> `using-git-worktrees`) and `feature-forge` to `architecture-designer` and `security-reviewer`; none of them are in
+> the bundle, and `feature-planning-conventions` says what to do instead. It also moves the files the skills write
+> (`specs/`, `docs/superpowers/plans/`) under `docs/specs/` and `docs/plans/`. Left out on purpose: `obra/superpowers`
+> `brainstorming` (it ships a Node server and shell scripts for its visual companion) and the skills that publish to an
+> issue tracker (`mattpocock/skills` `to-spec` and `to-tickets`, the `awesome-copilot` GitHub issue skills).
 
 ## Changing the bundles
 
