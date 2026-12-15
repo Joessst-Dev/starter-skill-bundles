@@ -10,6 +10,7 @@ fgk supports.
 | [`go-starter`](#go-starter) | Go services and CLIs |
 | [`java-starter`](#java-starter) | Plain Java projects with Maven or Gradle |
 | [`typescript-starter`](#typescript-starter) | TypeScript projects with npm, ESLint and Vitest |
+| [`terraform-starter`](#terraform-starter) | Terraform infrastructure code with tflint, trivy and `terraform test` |
 | [`go-webapi-starter`](#go-webapi-starter) | Extends `go-starter`: HTTP APIs with Fiber v3 |
 | [`go-cli-starter`](#go-cli-starter) | Extends `go-starter`: command-line tools with Cobra and Viper |
 | [`go-htmx-starter`](#go-htmx-starter) | Extends `go-webapi-starter`: server-rendered pages with templ, htmx and templUI |
@@ -38,6 +39,7 @@ flowchart BT
     springBootKafka["spring-boot-kafka-starter"] --> springBoot
     typescriptStarter["typescript-starter"]
     angular["angular-starter"] --> typescriptStarter
+    terraformStarter["terraform-starter"]
     frontendDesign["frontend-design-starter"]
 ```
 
@@ -75,6 +77,9 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p 
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-htmx-starter -p ~/code/new-site
 fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-site
 
+# Terraform modules and environments, cloud-neutral
+fgk bundle install Joessst-Dev/starter-skill-bundles#terraform-starter -p ~/code/new-infra
+
 # see what a bundle contains; FROM shows the bundle each skill is inherited from
 fgk bundle show Joessst-Dev/starter-skill-bundles#go-webapi-starter
 ```
@@ -83,8 +88,9 @@ Skills are not pinned: they install at the newest upstream version. Skills added
 installed by installing the bundle again.
 
 Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth`, `angular/skills`,
-`confluentinc/agent-skills` and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
-ones), `wshobson/agents` (`postgresql-table-design`, the design, TypeScript and Nx skills), `anthropics/skills`,
+`confluentinc/agent-skills`, `antonbabenko/terraform-skill`, the `hashicorp/agent-skills` ones except
+`terraform-style-guide`, and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
+ones), `wshobson/agents` (`postgresql-table-design`, the design, TypeScript, Nx and Terraform skills), `terraform-style-guide`, `anthropics/skills`,
 `nrwl/nx-ai-agents-config`, `danielsogl/skills` and `gopherguides/gopher-ai` (`htmx`, `templui`) skills declare none, so fgk installs them **untracked** unless told
 otherwise. To get updates for them too, track them by content hash:
 
@@ -121,6 +127,25 @@ fgk check && fgk update
 |-------|--------|
 | `typescript-conventions`: house rules (readable names, at most 2 nesting levels, functions under 80 lines, given/when/then tests, strict `tsconfig`, ESLint and Prettier defaults, definition of done, skill routing) | [this repository](skills/typescript-conventions/SKILL.md) |
 | `typescript-advanced-types`, `javascript-testing-patterns` | [wshobson/agents](https://github.com/wshobson/agents) |
+
+## terraform-starter
+
+| Skill | Source |
+|-------|--------|
+| `terraform-conventions`: house rules (readable names, at most 2 nesting levels, blocks under 80 lines, `for_each` over `count`, `moved` blocks for renames, given/when/then tests, `terraform.tf` file split, pinned root modules with a committed lock file, remote state per environment, tflint, trivy and terraform-docs defaults, no `apply` or `destroy` without approval, definition of done, skill routing) | [this repository](skills/terraform-conventions/SKILL.md) |
+| `terraform-style-guide`, `terraform-test`, `refactor-module`, `terraform-search-import` | [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills) |
+| `terraform-skill` | [antonbabenko/terraform-skill](https://github.com/antonbabenko/terraform-skill) |
+| `terraform-module-library` | [wshobson/agents](https://github.com/wshobson/agents) |
+
+> **Note:** the bundle is cloud-neutral; cloud-specific skills can come as add-ons that extend it. Left out on purpose:
+> HashiCorp's `terraform-stacks` and `terraform-policy` (they need HCP Terraform), its provider development skills
+> (`provider-*`, `new-terraform-provider`, `run-acceptance-tests`, which are Go code) and `azure-verified-modules`.
+> `terraform-search-import` needs Terraform 1.14 or later and ships `scripts/list_resources.sh`, which runs
+> `terraform init -upgrade` in a directory that is not initialized yet. `refactor-module` has a generic name that can
+> collide with skills of the same name. `terraform-skill` suggests a companion `code-intelligence` plugin and, in its
+> references, a `curl … | sh` install of trivy; `terraform-conventions` installs tools with the package manager
+> instead. Its `versions.tf` gives way to the `terraform.tf` of `terraform-style-guide`. `terraform-style-guide` and
+> `terraform-module-library` declare no version; install the bundle with `-t hash` to get their updates.
 
 ## go-webapi-starter
 
@@ -298,5 +323,6 @@ moves upstream is noticed.
 ## License
 
 The skills in this repository are licensed under [MIT](LICENSE). The external skills keep the licenses of their
-repositories (MIT, including `gopherguides/gopher-ai`, and Apache-2.0 for `jabrena/plinth` and `anthropics/skills`, at the time of writing;
+repositories (MIT, including `gopherguides/gopher-ai`, Apache-2.0 for `jabrena/plinth`, `anthropics/skills` and
+`antonbabenko/terraform-skill`, and MPL-2.0 for `hashicorp/agent-skills`, at the time of writing;
 `fgk license <skill>` shows them).
