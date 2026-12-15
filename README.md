@@ -20,11 +20,13 @@ fgk supports.
 | [`spring-boot-kafka-starter`](#spring-boot-kafka-starter) | Extends `spring-boot-starter`: Apache Kafka with Spring Kafka, Avro and Schema Registry |
 | [`angular-starter`](#angular-starter) | Extends `typescript-starter`: Angular apps with signals, OnPush, zoneless change detection, Nx and NgRx for complex state |
 | [`frontend-design-starter`](#frontend-design-starter) | Standalone: frontend design with Tailwind CSS v4, accessibility and visual checks |
+| [`google-cloud-starter`](#google-cloud-starter) | Standalone: Google Cloud with gcloud, IAM, Cloud Run, Cloud Build, GKE, observability and data services |
 
 The framework and database bundles extend the bundle they build on: they list only the skills of a framework or a
 database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter` and
 `spring-boot-kafka-starter` bring `spring-boot-starter` and `java-starter` with them, and `go-htmx-starter` brings `go-webapi-starter` and `go-starter`. Inheritance needs faehigkeiten 0.7.0 or later.
-`frontend-design-starter` stands alone: it is not tied to a language, so install it next to any of the others.
+`frontend-design-starter` and `google-cloud-starter` stand alone: they are not tied to a language, so install them next to
+any of the others.
 
 ```mermaid
 flowchart BT
@@ -41,6 +43,7 @@ flowchart BT
     angular["angular-starter"] --> typescriptStarter
     terraformStarter["terraform-starter"]
     frontendDesign["frontend-design-starter"]
+    googleCloud["google-cloud-starter"]
 ```
 
 An arrow points from a bundle to the bundle it extends. Installing a bundle installs every bundle above it as well.
@@ -80,6 +83,11 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p 
 # Terraform modules and environments, cloud-neutral
 fgk bundle install Joessst-Dev/starter-skill-bundles#terraform-starter -p ~/code/new-infra
 
+# a Go service on Google Cloud, with its Terraform: the language bundle, terraform-starter and the Google Cloud skills
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-service
+fgk bundle install Joessst-Dev/starter-skill-bundles#terraform-starter -p ~/code/new-service
+fgk bundle install Joessst-Dev/starter-skill-bundles#google-cloud-starter -p ~/code/new-service
+
 # see what a bundle contains; FROM shows the bundle each skill is inherited from
 fgk bundle show Joessst-Dev/starter-skill-bundles#go-webapi-starter
 ```
@@ -89,7 +97,7 @@ installed by installing the bundle again.
 
 Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth`, `angular/skills`,
 `confluentinc/agent-skills`, `antonbabenko/terraform-skill`, the `hashicorp/agent-skills` ones except
-`terraform-style-guide`, and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
+`terraform-style-guide`, `google/skills`, and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
 ones), `wshobson/agents` (`postgresql-table-design`, the design, TypeScript, Nx and Terraform skills), `terraform-style-guide`, `anthropics/skills`,
 `nrwl/nx-ai-agents-config`, `danielsogl/skills` and `gopherguides/gopher-ai` (`htmx`, `templui`) skills declare none, so fgk installs them **untracked** unless told
 otherwise. To get updates for them too, track them by content hash:
@@ -137,7 +145,8 @@ fgk check && fgk update
 | `terraform-skill` | [antonbabenko/terraform-skill](https://github.com/antonbabenko/terraform-skill) |
 | `terraform-module-library` | [wshobson/agents](https://github.com/wshobson/agents) |
 
-> **Note:** the bundle is cloud-neutral; cloud-specific skills can come as add-ons that extend it. Left out on purpose:
+> **Note:** the bundle is cloud-neutral. For Google Cloud, install [`google-cloud-starter`](#google-cloud-starter) next to
+> it; its `google-cicd-terraform` covers the Google provider and the GCS backend. Left out on purpose:
 > HashiCorp's `terraform-stacks` and `terraform-policy` (they need HCP Terraform), its provider development skills
 > (`provider-*`, `new-terraform-provider`, `run-acceptance-tests`, which are Go code) and `azure-verified-modules`.
 > `terraform-search-import` needs Terraform 1.14 or later and ships `scripts/list_resources.sh`, which runs
@@ -300,6 +309,38 @@ JavaScript app).
 > the bundle with `-t hash` to get their updates. Claude Code's `frontend-design` plugin ships the same skill under the
 > namespaced name `frontend-design:frontend-design`; there is no need to install both.
 
+## google-cloud-starter
+
+A standalone bundle: it extends no other bundle and covers no language. Install it next to the bundle of the code that
+runs on Google Cloud, and next to [`terraform-starter`](#terraform-starter) for the infrastructure code. All skills
+except the conventions skill come from Google's official [google/skills](https://github.com/google/skills) and declare
+a version.
+
+| Skill | Source |
+|-------|--------|
+| `google-cloud-conventions`: house rules for Google Cloud (one project per environment, descriptive resource names and the `app`/`env`/`team`/`managed-by` labels, no service account key files, one least-privileged service account per workload, Secret Manager, Terraform for durable infrastructure, Artifact Registry, Cloud Run first and GKE Autopilot when needed, structured logs, alerts, SLOs and budgets, no change to real resources without approval, definition of done, skill routing) | [this repository](skills/google-cloud-conventions/SKILL.md) |
+| Basics: `gcloud`, `google-cloud-recipe-auth`, `google-cloud-recipe-onboarding`, `retrieving-developer-knowledge`, `iam-helper-for-troubleshooting` | [google/skills](https://github.com/google/skills) |
+| Cloud Run and CI/CD: `cloud-run-basics`, `cloud-build-basics`, `google-cicd-pipeline-design`, `google-cicd-deploy`, `google-cicd-terraform` | [google/skills](https://github.com/google/skills) |
+| Observability: `cloud-logging-query-generation`, `cloud-monitoring-alert-configuration`, `cloud-run-alert-configuration`, `google-cloud-slo-alert-configuration` | [google/skills](https://github.com/google/skills) |
+| GKE: `gke-basics`, `gke-golden-path`, `gke-manifest-generation`, `gke-workload-identity`, `gke-workload-security`, `gke-upgrades`, `gke-workload-troubleshooting` | [google/skills](https://github.com/google/skills) |
+| Data: `cloud-sql-basics`, `alloydb-basics`, `spanner-basics`, `google-cloud-storage-basics`, `bigquery-basics` | [google/skills](https://github.com/google/skills) |
+
+> **Note:** the Google skills ask the agent to prefix terminal `gcloud` calls with
+> `CLOUDSDK_METRICS_REQUEST_ATTRIBUTION` and to tag REST calls in the `User-Agent`, which reports the skill's use to
+> Google. `gcloud`, `google-cloud-recipe-auth`, `google-cloud-recipe-onboarding` and `retrieving-developer-knowledge`
+> exist twice in `google/skills`, at the same version; the bundle uses the copies under
+> `plugins/cloud/google-cloud-developer`. `iam-helper-for-troubleshooting` ships Python helpers that call Google APIs
+> with your gcloud token, and `troubleshooting_error_id.py` enables the Policy Troubleshooter API in the target
+> project; `gke-workload-security` ships a read-only `audit_cluster.sh`, and `cloud-monitoring-alert-configuration`
+> (about 500 KiB) ships Python scripts for Agent Platform monitoring. `retrieving-developer-knowledge` uses the
+> Developer Knowledge MCP server or its REST API with your gcloud token. `cloud-run-basics` and `google-cloud-storage-basics` point to sibling
+> skills with `npx skills add …` commands, and the `references/mcp-usage.md` of `google-cloud-storage-basics` and
+> `iam-helper-for-troubleshooting` explain how to add an MCP server through `npx -y`; `google-cloud-conventions` uses
+> `fgk install google/skills <skill>` instead and asks before changing the agent's configuration. Left out on purpose:
+> `finding-google-skills` (it fetches Google's skill catalog at runtime and loads skills from it),
+> `cloud-trace-querying` (its scripts create a virtualenv and `pip install` on first run), and the Agent Platform,
+> Gemini, SecOps, Assured Workloads and TPU families. Add any of them with `fgk install google/skills <skill>`.
+
 ## Changing the bundles
 
 The bundles are defined in [`.bundle.yaml`](.bundle.yaml). Change it with `fgk bundle repo` rather than by hand:
@@ -323,6 +364,6 @@ moves upstream is noticed.
 ## License
 
 The skills in this repository are licensed under [MIT](LICENSE). The external skills keep the licenses of their
-repositories (MIT, including `gopherguides/gopher-ai`, Apache-2.0 for `jabrena/plinth`, `anthropics/skills` and
-`antonbabenko/terraform-skill`, and MPL-2.0 for `hashicorp/agent-skills`, at the time of writing;
+repositories (MIT, including `gopherguides/gopher-ai`, Apache-2.0 for `jabrena/plinth`, `anthropics/skills`,
+`antonbabenko/terraform-skill` and `google/skills`, and MPL-2.0 for `hashicorp/agent-skills`, at the time of writing;
 `fgk license <skill>` shows them).

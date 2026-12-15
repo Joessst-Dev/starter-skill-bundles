@@ -323,3 +323,86 @@ bundles:
       - name: terraform-module-library
         url: wshobson/agents
         path: plugins/cloud-infrastructure/skills/terraform-module-library
+  - name: google-cloud-starter
+    description: Standalone starter skills for Google Cloud (gcloud, IAM, Cloud Run, Cloud Build, GKE, observability and data services); install it next to any other bundle
+    skills:
+      - name: google-cloud-conventions
+        path: skills/google-cloud-conventions
+      - name: gcloud
+        url: google/skills
+        path: plugins/cloud/google-cloud-developer/skills/gcloud
+      - name: google-cloud-recipe-auth
+        url: google/skills
+        path: plugins/cloud/google-cloud-developer/skills/google-cloud-recipe-auth
+      - name: google-cloud-recipe-onboarding
+        url: google/skills
+        path: plugins/cloud/google-cloud-developer/skills/google-cloud-recipe-onboarding
+      - name: retrieving-developer-knowledge
+        url: google/skills
+        path: plugins/cloud/google-cloud-developer/skills/retrieving-developer-knowledge
+      - name: iam-helper-for-troubleshooting
+        url: google/skills
+        path: skills/cloud/iam-helper-for-troubleshooting
+      - name: cloud-run-basics
+        url: google/skills
+        path: skills/cloud/cloud-run-basics
+      - name: cloud-build-basics
+        url: google/skills
+        path: skills/cloud/cloud-build-basics
+      - name: google-cicd-pipeline-design
+        url: google/skills
+        path: skills/cloud/google-cicd-pipeline-design
+      - name: google-cicd-deploy
+        url: google/skills
+        path: skills/cloud/google-cicd-deploy
+      - name: google-cicd-terraform
+        url: google/skills
+        path: skills/cloud/google-cicd-terraform
+      - name: cloud-logging-query-generation
+        url: google/skills
+        path: skills/cloud/cloud-logging-query-generation
+      - name: cloud-monitoring-alert-configuration
+        url: google/skills
+        path: skills/cloud/cloud-monitoring-alert-configuration
+      - name: google-cloud-slo-alert-configuration
+        url: google/skills
+        path: skills/cloud/google-cloud-slo-alert-configuration
+      - name: cloud-run-alert-configuration
+        url: google/skills
+        path: skills/cloud/cloud-run-alert-configuration
+      - name: gke-basics
+        url: google/skills
+        path: skills/cloud/gke-basics
+      - name: gke-golden-path
+        url: google/skills
+        path: skills/cloud/gke-golden-path
+      - name: gke-workload-identity
+        url: google/skills
+        path: skills/cloud/gke-workload-identity
+      - name: gke-manifest-generation
+        url: google/skills
+        path: skills/cloud/gke-manifest-generation
+      - name: gke-workload-security
+        url: google/skills
+        path: skills/cloud/gke-workload-security
+      - name: gke-upgrades
+        url: google/skills
+        path: skills/cloud/gke-upgrades
+      - name: gke-workload-troubleshooting
+        url: google/skills
+        path: skills/cloud/gke-workload-troubleshooting
+      - name: cloud-sql-basics
+        url: google/skills
+        path: skills/cloud/cloud-sql-basics
+      - name: google-cloud-storage-basics
+        url: google/skills
+        path: skills/cloud/google-cloud-storage-basics
+      - name: bigquery-basics
+        url: google/skills
+        path: skills/cloud/bigquery-basics
+      - name: spanner-basics
+        url: google/skills
+        path: skills/cloud/spanner-basics
+      - name: alloydb-basics
+        url: google/skills
+        path: skills/cloud/alloydb-basics
