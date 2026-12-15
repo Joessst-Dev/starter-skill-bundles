@@ -12,9 +12,9 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 | Path | What it is |
 |------|------------|
 | `.bundle.yaml` | The bundle file: the language bundles `go-starter`, `java-starter` and `typescript-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter`, `spring-boot-starter` and `angular-starter`, the `go-webapi-starter` add-on `go-htmx-starter` (templ and htmx), the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, the Kafka add-on
-`spring-boot-kafka-starter`, the standalone `frontend-design-starter`, the language bundle `terraform-starter`, and their skills. Each add-on `extends` the bundle it builds on |
+`spring-boot-kafka-starter`, the standalone `frontend-design-starter` and `google-cloud-starter`, the language bundle `terraform-starter`, and their skills. Each add-on `extends` the bundle it builds on |
 | `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `typescript-conventions`, `fiber-conventions`, `cobra-conventions`, `templ-htmx-conventions`, `spring-boot-conventions`, `angular-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`, `spring-boot-kafka-conventions`,
-`frontend-design-conventions`, `terraform-conventions`) |
+`frontend-design-conventions`, `terraform-conventions`, `google-cloud-conventions`) |
 | `README.md` | User-facing list of the bundles and their skills |
 | `.github/workflows/check.yml` | CI: `faehigkeiten bundle repo check` |
 | `.faehigkeiten.lock.yaml` | Skills installed **for working on this repo** (not shipped). Restore them with `fgk install` |
@@ -41,7 +41,9 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
   done, skill routing), which build on the language and framework skills, and for the message broker skill
   `spring-boot-kafka-conventions` (producer and consumer shape, topics and schemas, project defaults, definition of
   done, skill routing). `frontend-design-conventions` has its own
-  five sections (design direction, Tailwind and styling rules, project defaults, definition of done, skill routing).
+  five sections (design direction, Tailwind and styling rules, project defaults, definition of done, skill routing),
+  and so has `google-cloud-conventions` (resources, naming and labels, identity and access, project defaults,
+  definition of done, skill routing).
 - **Keep the house rules intact** unless the user asks to change them: descriptive names (only the idioms
   listed in the skill may be short), at most 2 nesting levels, and 80 lines as the refactoring signal.
 - **Keep docs in sync.** When a bundle's skills change, update its table in `README.md` and the
@@ -50,7 +52,7 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 - **Each bundle covers one language.** A new language gets a new bundle (`fgk bundle repo create`) and its
   own `<lang>-conventions` skill with the same five sections.
 - **A topic that is not tied to one language gets a standalone bundle**, `<topic>-starter` without `extends` (for
-  example `frontend-design-starter`). Users install it next to their language or framework bundle. It has a
+  example `frontend-design-starter` or `google-cloud-starter`). Users install it next to their language or framework bundle. It has a
   `<topic>-conventions` skill that applies the house rules and points to the language conventions for the rest.
   Its description starts with "Standalone".
 - **A framework gets an add-on bundle**, not a copy of the language bundle: it extends the language bundle
