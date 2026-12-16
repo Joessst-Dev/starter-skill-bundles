@@ -1,7 +1,7 @@
 ---
 name: typescript-conventions
 description: 'House conventions for TypeScript code: readable names, at most 2 nesting levels, functions under 80 lines, tests in given/when/then blocks, strict tsconfig and ESLint defaults, the definition of done and which bundled skill to load. Use when writing, reviewing or refactoring TypeScript code or tests, or starting a new TypeScript project.'
-version: 0.2.0
+version: 0.3.0
 ---
 
 # TypeScript conventions
@@ -175,4 +175,5 @@ A framework with its own CLI runs them through it (Angular, React and Nx: see `a
 | Unit and integration tests with Vitest or Jest, mocking, fixtures | `javascript-testing-patterns` |
 | Angular apps, Nx workspaces, NgRx | `angular-conventions` (bundle `angular-starter`) |
 | React apps with Vite, TanStack Router and Query, Zustand, Nx workspaces | `react-conventions` (bundle `react-starter`) |
+| 3D scenes with three.js | `threejs-conventions` (bundle `threejs-starter`) |
 | UI design, Tailwind CSS, accessibility | `frontend-design-conventions` (bundle `frontend-design-starter`) |
