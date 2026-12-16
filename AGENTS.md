@@ -18,6 +18,8 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 `angular-threejs-conventions`) |
 | `README.md` | User-facing list of the bundles and their skills |
 | `.github/workflows/check.yml` | CI: `faehigkeiten bundle repo check` |
+| `.github/workflows/update-skills.yml` | Weekly (Mondays): updates the skills of `.faehigkeiten.lock.yaml` and opens a PR from `automation/update-skills`, and reports the bundle skills that changed upstream (in that PR, or in an issue). Needs the repo secret `SKILL_UPDATE_TOKEN`: a token with read/write access to contents, pull requests and issues, so CI runs on its PR |
+| `.github/scripts/upstream-report.sh` | Builds that upstream report: `GH_TOKEN=$(gh auth token) .github/scripts/upstream-report.sh` (`DAYS=30` widens the window) |
 | `.faehigkeiten.lock.yaml` | Skills installed **for working on this repo** (not shipped). Restore them with `fgk install` |
 | `.claude/skills/`, `.agents/skills/` | Installed copies of those skills; gitignored |
 
