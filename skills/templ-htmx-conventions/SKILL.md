@@ -1,7 +1,7 @@
 ---
 name: templ-htmx-conventions
 description: 'House conventions for server-rendered Go web apps with templ and htmx on Fiber v3: views layer of templ components, full page or fragment per request, progressive enhancement, 422 re-render, htmx redirects, safe templ output, project defaults, the definition of done and which bundled skill to load. Builds on fiber-conventions. Use when writing, reviewing or testing templ components, hx-* attributes or the Fiber handlers that render them, or starting a new server-rendered Go web app.'
-version: 0.1.0
+version: 0.2.0
 ---
 
 # templ and htmx conventions
@@ -117,4 +117,5 @@ check is still failing.
 | Handler/service/repository layering, middleware, JSON API, health, shutdown | `fiber-conventions` |
 | Tailwind, design, accessibility, screenshots | `frontend-design-conventions` (bundle `frontend-design-starter`) |
 | SQL, pgx, sqlc, migrations, repositories | `go-postgres-conventions` (bundle `go-postgres-starter`) |
+| MongoDB documents, queries, indexes, migrations, repositories | `go-mongodb-conventions` (bundle `go-mongodb-starter`) |
 | Everything else: naming, errors, tests, linting, security, concurrency | see the routing table of `go-conventions` |

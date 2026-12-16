@@ -1,7 +1,7 @@
 ---
 name: spring-boot-conventions
 description: 'House conventions for Spring Boot 4 web applications: controller/service/repository layering, RFC 9457 ProblemDetail errors from one advice, validation, configuration, Spring Boot project defaults, the definition of done and which bundled skill to load. Builds on java-conventions. Use when writing, reviewing or testing Spring Boot controllers, services, repositories or configuration, or starting a new Spring Boot application.'
-version: 0.3.0
+version: 0.4.0
 ---
 
 # Spring Boot conventions
@@ -63,6 +63,7 @@ For a new project, or when one of these is missing:
 - Typed configuration: `@ConfigurationProperties` records with `@Validated`, never `@Value` spread through the code.
   Secrets come from the environment, never from committed `application*.properties`.
 - Persistence with PostgreSQL: install `spring-boot-postgres-starter` and follow `spring-boot-postgres-conventions`.
+- Persistence with MongoDB: install `spring-boot-mongodb-starter` and follow `spring-boot-mongodb-conventions`.
 - Messaging with Apache Kafka: install `spring-boot-kafka-starter` and follow `spring-boot-kafka-conventions`.
 - Logging through SLF4J with structured JSON logs in production (`logging.structured.format.console=ecs`).
 - Actuator with an allow-list (`management.endpoints.web.exposure.include=health,info,prometheus`, never `*`) and
@@ -77,8 +78,8 @@ Run the build of `java-conventions` section 4. On top of it:
 - Every controller has a `@WebMvcTest` with `MockMvcTester` and `@MockitoBean` services: the happy path, invalid
   input (`400` with a problem body) and each mapped exception.
 - Repositories and the full application are tested against a real database with Testcontainers and
-  `@ServiceConnection`, never H2. For PostgreSQL, see `spring-boot-postgres-conventions` section 4. Integration
-  tests (`*IT`) run through Failsafe in `./mvnw verify`.
+  `@ServiceConnection`, never H2. For PostgreSQL, see `spring-boot-postgres-conventions` section 4, for MongoDB
+  `spring-boot-mongodb-conventions` section 4. Integration tests (`*IT`) run through Failsafe in `./mvnw verify`.
 - Start the application once and call `/actuator/health` before you report a new service as finished.
 
 Do not skip, delete, `@Disabled` or weaken a failing test to make the build pass. If something cannot be fixed, say
@@ -95,5 +96,6 @@ so and say which check is still failing.
 | Authentication, authorization, CSRF/CORS | `spring-security` |
 | Actuator, metrics, tracing, logs | `spring-observability` |
 | Entities, repositories, Flyway migrations, PostgreSQL | `spring-boot-postgres-conventions` (bundle `spring-boot-postgres-starter`) |
+| Documents, repositories, Liquibase changelogs, MongoDB | `spring-boot-mongodb-conventions` (bundle `spring-boot-mongodb-starter`) |
 | Moving from Spring Boot 3 to 4 | `spring-boot-4-migration` |
 | Everything else: plain JUnit, Javadoc, debugging, JDK upgrades | see the routing table of `java-conventions` |

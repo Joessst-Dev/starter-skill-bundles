@@ -11,9 +11,9 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
 
 | Path | What it is |
 |------|------------|
-| `.bundle.yaml` | The bundle file: the language bundles `go-starter`, `java-starter` and `typescript-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter`, `spring-boot-starter`, `angular-starter` and `react-starter`, the `go-webapi-starter` add-on `go-htmx-starter` (templ and htmx), the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, the Kafka add-on
+| `.bundle.yaml` | The bundle file: the language bundles `go-starter`, `java-starter` and `typescript-starter`, their framework add-ons `go-webapi-starter`, `go-cli-starter`, `spring-boot-starter`, `angular-starter` and `react-starter`, the `go-webapi-starter` add-on `go-htmx-starter` (templ and htmx), the PostgreSQL add-ons `go-postgres-starter` and `spring-boot-postgres-starter`, the MongoDB add-ons `go-mongodb-starter` and `spring-boot-mongodb-starter`, the Kafka add-on
 `spring-boot-kafka-starter`, the standalone `frontend-design-starter`, `google-cloud-starter` and `feature-planning-starter`, the language bundle `terraform-starter`, the three.js add-on `threejs-starter` with its wrapper add-ons `react-threejs-starter` and `angular-threejs-starter` (each extends its framework bundle and `threejs-starter`), and their skills. Each add-on `extends` the bundle it builds on |
-| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `typescript-conventions`, `fiber-conventions`, `cobra-conventions`, `templ-htmx-conventions`, `spring-boot-conventions`, `angular-conventions`, `react-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`, `spring-boot-kafka-conventions`,
+| `skills/<name>/SKILL.md` | Skills written in this repository and shipped in the bundles (`go-conventions`, `java-conventions`, `typescript-conventions`, `fiber-conventions`, `cobra-conventions`, `templ-htmx-conventions`, `spring-boot-conventions`, `angular-conventions`, `react-conventions`, `go-postgres-conventions`, `spring-boot-postgres-conventions`, `go-mongodb-conventions`, `spring-boot-mongodb-conventions`, `spring-boot-kafka-conventions`,
 `frontend-design-conventions`, `terraform-conventions`, `google-cloud-conventions`, `feature-planning-conventions`, `threejs-conventions`, `react-threejs-conventions`,
 `angular-threejs-conventions`) |
 | `README.md` | User-facing list of the bundles and their skills |
@@ -37,8 +37,8 @@ Docs: <https://joessst-dev.github.io/faehigkeiten/guide/bundle-repositories>
   `spring-boot-conventions` (layering, HTTP API rules, project defaults, definition of done, skill routing), and
   `cobra-conventions` with CLI interface rules, `angular-conventions` with reactivity and component rules, `react-conventions` with rendering and component rules and
   `templ-htmx-conventions` with rendering and htmx rules in place of the HTTP API rules. They build on their language skill and
-  do not repeat its rules. And for the database skills `go-postgres-conventions`
-  and `spring-boot-postgres-conventions` (data access shape, schema and migrations, project defaults, definition of
+  do not repeat its rules. And for the database skills `go-postgres-conventions`,
+  `spring-boot-postgres-conventions`, `go-mongodb-conventions` and `spring-boot-mongodb-conventions` (data access shape, schema and migrations, project defaults, definition of
   done, skill routing), which build on the language and framework skills, and for the message broker skill
   `spring-boot-kafka-conventions` (producer and consumer shape, topics and schemas, project defaults, definition of
   done, skill routing). The 3D skill `threejs-conventions` (scene shape, rendering and resource rules, project

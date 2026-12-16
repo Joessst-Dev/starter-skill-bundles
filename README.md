@@ -17,6 +17,8 @@ fgk supports.
 | [`spring-boot-starter`](#spring-boot-starter) | Extends `java-starter`: Spring Boot 4 applications |
 | [`go-postgres-starter`](#go-postgres-starter) | Extends `go-starter`: PostgreSQL with pgx, sqlc and goose |
 | [`spring-boot-postgres-starter`](#spring-boot-postgres-starter) | Extends `spring-boot-starter`: PostgreSQL with Spring Data JPA and Flyway |
+| [`go-mongodb-starter`](#go-mongodb-starter) | Extends `go-starter`: MongoDB with the official Go driver v2 and golang-migrate |
+| [`spring-boot-mongodb-starter`](#spring-boot-mongodb-starter) | Extends `spring-boot-starter`: MongoDB with Spring Data MongoDB and Liquibase |
 | [`spring-boot-kafka-starter`](#spring-boot-kafka-starter) | Extends `spring-boot-starter`: Apache Kafka with Spring Kafka, Avro and Schema Registry |
 | [`angular-starter`](#angular-starter) | Extends `typescript-starter`: Angular apps with signals, OnPush, zoneless change detection, Nx and NgRx for complex state |
 | [`react-starter`](#react-starter) | Extends `typescript-starter`: React single-page apps with Vite, TanStack Router, TanStack Query, Nx and Zustand for complex state |
@@ -28,8 +30,8 @@ fgk supports.
 | [`feature-planning-starter`](#feature-planning-starter) | Standalone: feature planning and requirements engineering with specs, acceptance criteria, implementation plans, a domain glossary and ADRs |
 
 The framework and database bundles extend the bundle they build on: they list only the skills of a framework or a
-database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter` and
-`spring-boot-kafka-starter` bring `spring-boot-starter` and `java-starter` with them, and `go-htmx-starter` brings `go-webapi-starter` and `go-starter`. The three.js wrappers extend two bundles each: `react-threejs-starter` brings `react-starter`, `threejs-starter` and `typescript-starter`, and `angular-threejs-starter` the same with `angular-starter`. Inheritance needs faehigkeiten 0.7.0 or later.
+database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter`,
+`spring-boot-mongodb-starter` and `spring-boot-kafka-starter` bring `spring-boot-starter` and `java-starter` with them, and `go-htmx-starter` brings `go-webapi-starter` and `go-starter`. The three.js wrappers extend two bundles each: `react-threejs-starter` brings `react-starter`, `threejs-starter` and `typescript-starter`, and `angular-threejs-starter` the same with `angular-starter`. Inheritance needs faehigkeiten 0.7.0 or later.
 `frontend-design-starter`, `google-cloud-starter` and `feature-planning-starter` stand alone: they are not tied to a
 language, so install them next to any of the others.
 
@@ -40,9 +42,11 @@ flowchart BT
     goCli["go-cli-starter"] --> goStarter
     goHtmx["go-htmx-starter"] --> goWebapi
     goPostgres["go-postgres-starter"] --> goStarter
+    goMongo["go-mongodb-starter"] --> goStarter
     javaStarter["java-starter"]
     springBoot["spring-boot-starter"] --> javaStarter
     springBootPostgres["spring-boot-postgres-starter"] --> springBoot
+    springBootMongo["spring-boot-mongodb-starter"] --> springBoot
     springBootKafka["spring-boot-kafka-starter"] --> springBoot
     typescriptStarter["typescript-starter"]
     angular["angular-starter"] --> typescriptStarter
@@ -83,6 +87,13 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-kafka-starter -
 # a Go web API with PostgreSQL: install both; the second only adds what the first lacks
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-api
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-postgres-starter -p ~/code/new-api
+
+# a Spring Boot app with MongoDB: java-starter, spring-boot-starter and the MongoDB skills
+fgk bundle install Joessst-Dev/starter-skill-bundles#spring-boot-mongodb-starter -p ~/code/new-app
+
+# a Go web API with MongoDB
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-webapi-starter -p ~/code/new-api
+fgk bundle install Joessst-Dev/starter-skill-bundles#go-mongodb-starter -p ~/code/new-api
 
 # an Angular app in an Nx workspace, styled with Tailwind: typescript-starter, the Angular and Nx skills, and the design bundle
 fgk bundle install Joessst-Dev/starter-skill-bundles#angular-starter -p ~/code/new-frontend
@@ -125,7 +136,7 @@ fgk bundle show Joessst-Dev/starter-skill-bundles#go-webapi-starter
 Skills are not pinned: they install at the newest upstream version. Skills added to a bundle later are
 installed by installing the bundle again.
 
-Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth`, `angular/skills`,
+Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `mongodb/agent-skills`, `jabrena/plinth`, `angular/skills`,
 `vercel-labs/agent-skills`, `Jeffallan/claude-skills`, `confluentinc/agent-skills`, `antonbabenko/terraform-skill`, the `hashicorp/agent-skills` ones except
 `terraform-style-guide`, `google/skills`, `benjilegnard/skills`, and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
 ones), `wshobson/agents` (`postgresql-table-design`, the design, TypeScript, React, Nx and Terraform skills), `terraform-style-guide`, `anthropics/skills`,
@@ -277,6 +288,46 @@ skip its Supabase-specific notes outside Supabase. Its frontmatter version lags 
 content hash (`fgk track hash supabase-postgres-best-practices`) to get every update. Users who installed
 `golang-database` or `java-hibernate-jpa` with an older version of a web add-on keep them; reinstalling the web add-on
 no longer adds them.
+
+## go-mongodb-starter
+
+Extends [`go-starter`](#go-starter) and installs all its skills, plus the ones below. With a web API or a CLI, install
+[`go-webapi-starter`](#go-webapi-starter) or [`go-cli-starter`](#go-cli-starter) as well.
+
+| Skill | Source |
+|-------|--------|
+| `go-mongodb-conventions`: MongoDB rules (driver v2 behind feature repositories, typed `bson.D` filters, error mapping, single-document atomicity before transactions owned by the service, golang-migrate JSON migrations with validators and expand/contract, project defaults, definition of done, skill routing); builds on `go-conventions` | [this repository](skills/go-mongodb-conventions/SKILL.md) |
+| `mongodb-schema-design`, `mongodb-query-optimizer`, `mongodb-connection` | [mongodb/agent-skills](https://github.com/mongodb/agent-skills) |
+
+> **Note:** no Go-specific MongoDB or golang-migrate skill from a well-known source exists yet, so those rules live in
+> `go-mongodb-conventions`. golang-migrate still builds on MongoDB driver v1; the conventions skill keeps it inside
+> `cmd/migrate`, so application code uses only driver v2.
+
+## spring-boot-mongodb-starter
+
+Extends [`spring-boot-starter`](#spring-boot-starter), and through it [`java-starter`](#java-starter), and installs all
+their skills, plus:
+
+| Skill | Source |
+|-------|--------|
+| `spring-boot-mongodb-conventions`: MongoDB rules (documents and repositories per aggregate, `MongoTemplate` for partial updates, transactions only across documents, duplicate keys as domain exceptions, Liquibase changelogs for indexes and validators with expand/contract, project defaults, definition of done, skill routing); builds on `spring-boot-conventions` | [this repository](skills/spring-boot-mongodb-conventions/SKILL.md) |
+| `315-frameworks-spring-mongodb` | [jabrena/plinth](https://github.com/jabrena/plinth) |
+| `mongodb-schema-design`, `mongodb-query-optimizer`, `mongodb-connection` | [mongodb/agent-skills](https://github.com/mongodb/agent-skills) |
+
+> **Note:** Spring Boot's Liquibase support needs a JDBC `DataSource`, so the conventions skill runs Liquibase with
+> the [MongoDB extension](https://github.com/liquibase/liquibase-mongodb) from a small `ApplicationRunner`. Liquibase 5
+> is licensed under the Functional Source License (FSL-1.1-ALv2), not Apache-2.0: using it in your own applications is
+> fine, but check it against your company's policy. No Liquibase skill from a well-known source exists yet, so its
+> rules live in the conventions skill. `315-frameworks-spring-mongodb` declares indexes with `@CompoundIndex`, allows
+> an embedded MongoDB for tests and runs `./mvnw` in its checks; the conventions skill overrides the first two, and in
+> a Gradle project, use `./gradlew check`. Mongock is left out: its Spring Boot runner does not run on Boot 4, and it
+> has had no release since March 2025.
+
+**About the shared MongoDB skills:** they come from MongoDB's official repository. They work from the code alone, and
+use the [MongoDB MCP server](https://github.com/mongodb-js/mongodb-mcp-server) when it is configured, for example to
+read indexes or `explain()` output from a cluster; they ask before any write. The umbrella `mongodb` skill of the same
+repository is left out on purpose: it installs further skills with `npx`, loads instructions from GitHub at run time
+and can create Atlas clusters that are open to the internet.
 
 ## spring-boot-kafka-starter
 

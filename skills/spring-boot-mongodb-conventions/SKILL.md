@@ -1,0 +1,158 @@
+---
+name: spring-boot-mongodb-conventions
+description: 'House conventions for MongoDB in Spring Boot 4 with Spring Data MongoDB and Liquibase: document and repository shape, transactions, error mapping, migrations, project defaults, the definition of done and which bundled skill to load. Builds on spring-boot-conventions. Use when writing, reviewing or testing documents, repositories, queries, aggregations or Liquibase changelogs for MongoDB, or adding MongoDB to a Spring Boot application.'
+version: 0.1.0
+---
+
+# Spring Boot + MongoDB conventions
+
+These rules add to `spring-boot-conventions` for Spring Boot applications that use MongoDB, with Spring Data MongoDB
+and [Liquibase](https://docs.liquibase.com) with its [MongoDB extension](https://github.com/liquibase/liquibase-mongodb).
+Everything in `spring-boot-conventions` and `java-conventions` still applies. Where they or
+`315-frameworks-spring-mongodb` disagree on a persistence question, this skill wins.
+
+## 1. Data access shape
+
+Documents and repositories live in the feature package (`com.example.shop.order`), next to the service that uses
+them, and are package-private where possible:
+
+| Type | Holds |
+|------|-------|
+| `@Document` record or class | the stored shape: `@Id`, fields, embedded value types, `@Version`. No services or HTTP types |
+| repository | one `MongoRepository` per aggregate root, not one per collection |
+| `MongoTemplate` | partial updates (`Update.set`, `inc`, `push`) and aggregations, called from the service or a small custom repository |
+| `@Service` | the only caller of the repositories and of `MongoTemplate` |
+
+- **Design for single-document atomicity first.** Keep what changes together in one document, and change it with one
+  `updateFirst` or `findAndModify` instead of read, modify, save.
+- **Transactions only for invariants across documents.** They need a `MongoTransactionManager` bean, which Boot does
+  not create, and a replica set. Declare the bean only when a use case needs it, and put `@Transactional` on that
+  service method. Never on controllers or repositories. Keep transactions short: no HTTP calls or other slow work.
+- Documents that are updated concurrently have a `@Version` field. Turn `OptimisticLockingFailureException` into a
+  domain exception that the advice of `spring-boot-conventions` maps to `409`.
+- **Map duplicate keys to domain exceptions in the service:**
+
+```java
+public Customer register(RegisterCustomer command) {
+    try {
+        return customers.insert(Customer.from(command));
+    } catch (DuplicateKeyException e) {
+        throw new CustomerAlreadyExistsException(command.email(), e);
+    }
+}
+```
+
+- Derived query methods are fine for one or two conditions. Anything longer gets a `Criteria` query or a `@Query`
+  with `?0` placeholders. Never build a query or a JSON filter from request strings: a value like `{"$ne": null}`
+  turns into an operator.
+- Read models that need only a few fields use an interface or record projection. Lists are paged (`Pageable`,
+  `Slice`, or a range on `_id` for large collections), never an unbounded `findAll()`.
+
+## 2. Schema and migrations
+
+- **Liquibase owns indexes, validators and data changes.** Spring Boot's Liquibase support needs a JDBC
+  `DataSource`, so the project runs Liquibase itself (section 3). Set `spring.data.mongodb.auto-index-creation=false`
+  and do not use `@Indexed` or `@CompoundIndex`: they suggest indexes that no changelog creates.
+- The master changelog `src/main/resources/db/changelog/db.changelog-master.yaml` uses `includeAll` on
+  `db/changelog/changes/`. One file per change, named `NNN-<what>.yaml` with sequential numbers, holds one
+  `changeSet` whose `id` is the file name.
+- Use the extension's change types: `createCollection` (with a `$jsonSchema` validator in `options`), `createIndex`,
+  `dropIndex`, `insertMany` for reference data, and `runCommand` for `collMod` and `update`. Every change set that
+  Liquibase cannot undo by itself (`runCommand`, `insertMany`) has a `rollback` block.
+
+```yaml
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-orders
+      author: shop-team
+      changes:
+        - createCollection:
+            collectionName: orders
+            options: '{ validator: { $jsonSchema: { bsonType: "object", required: ["customerId", "status"] } } }'
+        - createIndex:
+            collectionName: orders
+            keys: '{ customerId: 1, createdAt: -1 }'
+            options: '{ name: "customerId_createdAt" }'
+```
+
+- **Never edit a change set that has been merged.** Liquibase checks its checksum and refuses to start. Fix it with
+  a new change set. If your unmerged file's number collides with one from main, renumber yours.
+- Breaking changes (renaming a field, changing its type or shape, making it required) go through expand/contract:
+  read both shapes, write the new one, backfill, switch reads, and drop the old field in a later release.
+- Document rules: `camelCase` field names, `String` or `ObjectId` ids generated by MongoDB, `Instant` for time,
+  `BigDecimal` stored as `Decimal128`, and no unbounded arrays. Index keys follow equality, sort, range. The details:
+  `mongodb-schema-design`.
+- Name each new change set in your report, so that a person reviews it before it runs anywhere shared.
+
+## 3. Project defaults
+
+For a new project, or when one of these is missing:
+
+- `spring-boot-starter-data-mongodb`, `org.liquibase:liquibase-core` (version managed by Boot) and
+  `org.liquibase.ext:liquibase-mongodb` with the same version as `liquibase-core`. For tests:
+  `spring-boot-starter-data-mongodb-test`, `spring-boot-testcontainers` and `org.testcontainers:testcontainers-mongodb`.
+  Boot 4 split its starters by module, so check the names against the installed Boot version (`spring-boot-4-migration`).
+- `application.properties` (Boot 4 reads the connection from `spring.mongodb.*`, Spring Data settings from
+  `spring.data.mongodb.*`):
+
+```properties
+spring.mongodb.uri=${MONGODB_URI}
+spring.data.mongodb.auto-index-creation=false
+spring.data.mongodb.representation.big-decimal=decimal128
+management.endpoint.health.group.readiness.include=readinessState,mongo
+```
+
+- `MONGODB_URI` names the database in its path (`mongodb://host:27017/shop`), because Liquibase reads it from there.
+  Do not set `spring.mongodb.database` as well.
+- One `MongoMigrationConfiguration` runs the changelog before the application reports ready. It reads the connection
+  from `MongoConnectionDetails`, so `@ServiceConnection` containers work without extra setup:
+
+```java
+@Bean
+@Order(Ordered.HIGHEST_PRECEDENCE)
+ApplicationRunner mongoMigrations(MongoConnectionDetails mongo) {
+    return arguments -> new CommandScope(UpdateCommandStep.COMMAND_NAME)
+            .addArgumentValue(DbUrlConnectionArgumentsCommandStep.URL_ARG,
+                    mongo.getConnectionString().getConnectionString())
+            .addArgumentValue(UpdateCommandStep.CHANGELOG_FILE_ARG, "db/changelog/db.changelog-master.yaml")
+            .execute();
+}
+```
+
+- Set `LIQUIBASE_ANALYTICS_ENABLED=false` wherever the application runs, so Liquibase sends no usage data.
+- One `@TestConfiguration` (`TestcontainersConfiguration`) declares a `@ServiceConnection` `MongoDBContainer` bean
+  with the same MongoDB major as production. Import `org.testcontainers.mongodb.MongoDBContainer` (Testcontainers 2),
+  not the old `org.testcontainers.containers.MongoDBContainer`, and start it with `.withReplicaSet()`: in
+  Testcontainers 2 it is no replica set by default, and transactions need one. A `TestApplication` main (`SpringApplication.from(Application::main).with(TestcontainersConfiguration.class)`)
+  uses it for local runs.
+
+## 4. Definition of done
+
+Run the build of `java-conventions` section 4 and the checks of `spring-boot-conventions` section 4. On top of them:
+
+- Repository tests are `@DataMongoTest` with `@Import({TestcontainersConfiguration.class,
+  MongoMigrationConfiguration.class})`, never an embedded MongoDB (Flapdoodle) or mocks. The real changelog runs,
+  so a test fails when a document breaks a validator or a query needs a missing unique index.
+- Each `@Query`, `Criteria` query, partial update and aggregation has a test, and each mapped exception (duplicate,
+  optimistic lock) has a test as well.
+- The application starts against an empty database (`./mvnw spring-boot:test-run` or `./gradlew bootTestRun`), runs
+  every change set and reaches `UP` on `/actuator/health/readiness`.
+
+Do not skip, delete, `@Disabled` or weaken a failing test to make the build pass. If something cannot be fixed, say
+so and say which check is still failing.
+
+## 5. Which skill to load
+
+| Topic | Skill |
+|-------|-------|
+| `@Document` mapping, `MongoRepository`, `MongoTemplate`, `Criteria`, `@Version`, error handling | `315-frameworks-spring-mongodb` |
+| Document shape: embed or reference, arrays, validation, patterns, schema review | `mongodb-schema-design` |
+| Indexes, slow queries, `explain()`, aggregation performance | `mongodb-query-optimizer` |
+| Pool size, timeouts, connection errors | `mongodb-connection` |
+| Test slices and Testcontainers in Spring tests | `spring-boot-testing` |
+| Publishing events after a write: the transactional outbox, idempotent consumers | `spring-boot-kafka-conventions` (bundle `spring-boot-kafka-starter`) |
+| Everything else: controllers, errors, security, observability | see the routing table of `spring-boot-conventions` |
+
+`315-frameworks-spring-mongodb` declares indexes with `@CompoundIndex` and allows Flapdoodle: follow sections 2 and 4
+here instead. The bundled MongoDB skills can use the MongoDB MCP server when it is configured. Without it they still
+work from the code. Never run a write or an index change on a shared cluster through it without asking.
