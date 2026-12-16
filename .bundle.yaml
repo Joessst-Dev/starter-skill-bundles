@@ -429,3 +429,49 @@ bundles:
       - name: domain-modeling
         url: mattpocock/skills
         path: skills/engineering/domain-modeling
+  - name: react-starter
+    description: Extends typescript-starter for React SPAs with Vite, TanStack Router, TanStack Query, Zustand for complex state and Nx
+    extends:
+      - typescript-starter
+    skills:
+      - name: react-conventions
+        path: skills/react-conventions
+      - name: vercel-react-best-practices
+        url: vercel-labs/agent-skills
+        path: skills/react-best-practices
+      - name: vercel-composition-patterns
+        url: vercel-labs/agent-skills
+        path: skills/composition-patterns
+      - name: react-expert
+        url: Jeffallan/claude-skills
+        path: plugin/skills/react-expert
+      - name: router-core
+        url: TanStack/router
+        path: packages/router-core/skills/router-core
+      - name: react-router
+        url: TanStack/router
+        path: packages/react-router/skills/react-router
+      - name: router-plugin
+        url: TanStack/router
+        path: packages/router-plugin/skills/router-plugin
+      - name: router-query
+        url: TanStack/router
+        path: packages/react-router/skills/compositions/router-query
+      - name: react-state-management
+        url: wshobson/agents
+        path: plugins/frontend-mobile-development/skills/react-state-management
+      - name: nx-workspace-patterns
+        url: wshobson/agents
+        path: plugins/developer-essentials/skills/nx-workspace-patterns
+      - name: nx-workspace
+        url: nrwl/nx-ai-agents-config
+        path: generated/.agents/skills/nx-workspace
+      - name: nx-generate
+        url: nrwl/nx-ai-agents-config
+        path: generated/.agents/skills/nx-generate
+      - name: nx-run-tasks
+        url: nrwl/nx-ai-agents-config
+        path: generated/.agents/skills/nx-run-tasks
+      - name: nx-plugins
+        url: nrwl/nx-ai-agents-config
+        path: generated/.agents/skills/nx-plugins

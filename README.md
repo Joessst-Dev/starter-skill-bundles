@@ -19,6 +19,7 @@ fgk supports.
 | [`spring-boot-postgres-starter`](#spring-boot-postgres-starter) | Extends `spring-boot-starter`: PostgreSQL with Spring Data JPA and Flyway |
 | [`spring-boot-kafka-starter`](#spring-boot-kafka-starter) | Extends `spring-boot-starter`: Apache Kafka with Spring Kafka, Avro and Schema Registry |
 | [`angular-starter`](#angular-starter) | Extends `typescript-starter`: Angular apps with signals, OnPush, zoneless change detection, Nx and NgRx for complex state |
+| [`react-starter`](#react-starter) | Extends `typescript-starter`: React single-page apps with Vite, TanStack Router, TanStack Query, Nx and Zustand for complex state |
 | [`frontend-design-starter`](#frontend-design-starter) | Standalone: frontend design with Tailwind CSS v4, accessibility and visual checks |
 | [`google-cloud-starter`](#google-cloud-starter) | Standalone: Google Cloud with gcloud, IAM, Cloud Run, Cloud Build, GKE, observability and data services |
 | [`feature-planning-starter`](#feature-planning-starter) | Standalone: feature planning and requirements engineering with specs, acceptance criteria, implementation plans, a domain glossary and ADRs |
@@ -42,6 +43,7 @@ flowchart BT
     springBootKafka["spring-boot-kafka-starter"] --> springBoot
     typescriptStarter["typescript-starter"]
     angular["angular-starter"] --> typescriptStarter
+    react["react-starter"] --> typescriptStarter
     terraformStarter["terraform-starter"]
     frontendDesign["frontend-design-starter"]
     googleCloud["google-cloud-starter"]
@@ -78,6 +80,10 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#go-postgres-starter -p ~/co
 fgk bundle install Joessst-Dev/starter-skill-bundles#angular-starter -p ~/code/new-frontend
 fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-frontend
 
+# a React single-page app with TanStack Router and Query in an Nx workspace, styled with Tailwind
+fgk bundle install Joessst-Dev/starter-skill-bundles#react-starter -p ~/code/new-spa
+fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-spa
+
 # a server-rendered Go web app with templ and htmx, styled with Tailwind: go-starter, Fiber, templ/htmx and the design bundle
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-htmx-starter -p ~/code/new-site
 fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-site
@@ -102,10 +108,10 @@ Skills are not pinned: they install at the newest upstream version. Skills added
 installed by installing the bundle again.
 
 Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth`, `angular/skills`,
-`confluentinc/agent-skills`, `antonbabenko/terraform-skill`, the `hashicorp/agent-skills` ones except
+`vercel-labs/agent-skills`, `Jeffallan/claude-skills`, `confluentinc/agent-skills`, `antonbabenko/terraform-skill`, the `hashicorp/agent-skills` ones except
 `terraform-style-guide`, `google/skills`, and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
-ones), `wshobson/agents` (`postgresql-table-design`, the design, TypeScript, Nx and Terraform skills), `terraform-style-guide`, `anthropics/skills`,
-`nrwl/nx-ai-agents-config`, `danielsogl/skills` and `gopherguides/gopher-ai` (`htmx`, `templui`) skills declare none, so fgk installs them **untracked** unless told
+ones), `wshobson/agents` (`postgresql-table-design`, the design, TypeScript, React, Nx and Terraform skills), `terraform-style-guide`, `anthropics/skills`,
+`nrwl/nx-ai-agents-config`, `TanStack/router`, `danielsogl/skills` and `gopherguides/gopher-ai` (`htmx`, `templui`) skills declare none, so fgk installs them **untracked** unless told
 otherwise. To get updates for them too, track them by content hash:
 
 ```sh
@@ -296,11 +302,35 @@ rules, install [`frontend-design-starter`](#frontend-design-starter) next to it.
 > official NgRx skill) for the NgRx SignalStore, and `angular-conventions` uses NgRx only when the app has to manage
 > complex state. It also ships the author's eval files (`evals/`), which it does not run.
 
+## react-starter
+
+Extends [`typescript-starter`](#typescript-starter) and installs all its skills, plus the ones below. For the design
+rules, install [`frontend-design-starter`](#frontend-design-starter) next to it.
+
+| Skill | Source |
+|-------|--------|
+| `react-conventions`: React rules (function components, TanStack Query for all server state with `queryOptions()` factories and loaders that prefetch, TanStack Router file-based routes with search params as URL state, Zustand only for complex shared client state, `useEffect` only to synchronize with the outside, the React Compiler instead of manual memoization, React 19 without `forwardRef`, feature/ui/data-access/util layering as Nx libraries with module boundaries, Nx as the recommended workspace, ESLint rules that check all of it, React Testing Library with MSW, definition of done, skill routing); builds on `typescript-conventions` | [this repository](skills/react-conventions/SKILL.md) |
+| `vercel-react-best-practices`, `vercel-composition-patterns` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
+| `react-expert` | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) |
+| `router-core`, `react-router`, `router-plugin`, `router-query` | [TanStack/router](https://github.com/TanStack/router) |
+| `react-state-management`, `nx-workspace-patterns` | [wshobson/agents](https://github.com/wshobson/agents) |
+| `nx-workspace`, `nx-generate`, `nx-run-tasks`, `nx-plugins` | [nrwl/nx-ai-agents-config](https://github.com/nrwl/nx-ai-agents-config) |
+
+> **Note:** TanStack's `react-router` skill covers `@tanstack/react-router`, not React Router, and its generic name can
+> collide with a React Router skill of the same name. The TanStack Router skills declare no version; install the
+> bundle with `-t hash` to get their updates. They live next to the router's packages, and `router-core` holds its
+> topics as sub-skills in subfolders (`data-loading`, `search-params`, …). `router-query` links to `react-router` by a
+> path that only exists in the upstream repository. No official TanStack Query skill exists yet; the Query rules live
+> in `react-conventions` and `router-query`. `vercel-react-best-practices` and `react-expert` also cover Next.js and
+> Server Components, and `react-state-management` also shows Redux Toolkit and Jotai; `react-conventions` decides for a
+> Vite single-page app with Zustand. Nx is the recommended workspace, and the Nx skills are the same as in
+> `angular-starter`; `react-conventions` gives the commands that create a workspace without React Router.
+
 ## frontend-design-starter
 
 A standalone bundle: it extends no other bundle and covers no language. Install it next to the bundle of the backend or
-framework that renders the pages (templ with `go-htmx-starter`, Thymeleaf, Angular with `angular-starter`, another
-JavaScript app).
+framework that renders the pages (templ with `go-htmx-starter`, Thymeleaf, Angular with `angular-starter`, React with
+`react-starter`, another JavaScript app).
 
 | Skill | Source |
 |-------|--------|
