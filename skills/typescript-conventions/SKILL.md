@@ -1,14 +1,14 @@
 ---
 name: typescript-conventions
 description: 'House conventions for TypeScript code: readable names, at most 2 nesting levels, functions under 80 lines, tests in given/when/then blocks, strict tsconfig and ESLint defaults, the definition of done and which bundled skill to load. Use when writing, reviewing or refactoring TypeScript code or tests, or starting a new TypeScript project.'
-version: 0.1.0
+version: 0.2.0
 ---
 
 # TypeScript conventions
 
 These rules apply to every piece of TypeScript code you write or change in this project. They take precedence
 over the general advice in the other bundled skills where the two disagree. A framework skill (for example
-`angular-conventions`) adds to them and wins on questions of its framework.
+`angular-conventions` or `react-conventions`) adds to them and wins on questions of its framework.
 
 ## 1. Readable names
 
@@ -163,9 +163,9 @@ npx tsc --noEmit
 npx vitest run
 ```
 
-A framework with its own CLI runs them through it (Angular and Nx: see `angular-conventions`). Do not skip,
-delete, `.skip` or weaken a failing test, and do not add `eslint-disable` or `@ts-expect-error` to make the run
-pass. If something cannot be fixed, say so and say which check is still failing.
+A framework with its own CLI runs them through it (Angular, React and Nx: see `angular-conventions` and
+`react-conventions`). Do not skip, delete, `.skip` or weaken a failing test, and do not add `eslint-disable` or
+`@ts-expect-error` to make the run pass. If something cannot be fixed, say so and say which check is still failing.
 
 ## 5. Which skill to load
 
@@ -174,4 +174,5 @@ pass. If something cannot be fixed, say so and say which check is still failing.
 | Generics, conditional and mapped types, utility types, type guards | `typescript-advanced-types` |
 | Unit and integration tests with Vitest or Jest, mocking, fixtures | `javascript-testing-patterns` |
 | Angular apps, Nx workspaces, NgRx | `angular-conventions` (bundle `angular-starter`) |
+| React apps with Vite, TanStack Router and Query, Zustand, Nx workspaces | `react-conventions` (bundle `react-starter`) |
 | UI design, Tailwind CSS, accessibility | `frontend-design-conventions` (bundle `frontend-design-starter`) |
