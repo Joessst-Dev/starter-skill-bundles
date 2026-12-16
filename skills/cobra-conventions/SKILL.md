@@ -1,7 +1,7 @@
 ---
 name: cobra-conventions
 description: 'House conventions for Go command-line tools with Cobra and Viper: command/service layering, CLI interface rules (flags, arguments, exit codes, stdout/stderr), project defaults, the definition of done and which bundled skill to load. Builds on go-conventions. Use when writing, reviewing or testing Cobra commands, flags, arguments or configuration, or starting a new Go CLI.'
-version: 0.1.0
+version: 0.2.0
 ---
 
 # Cobra conventions
@@ -19,7 +19,7 @@ Split every feature into layers, each in its own file or package under `internal
 |-------|------|-------------------------|
 | command | read flags and arguments, call the service, print the result, return errors | yes |
 | service | business rules, talking to other systems | no: takes `context.Context` and plain types |
-| repository | files, databases, remote APIs (`go-postgres-conventions` from `go-postgres-starter` for PostgreSQL) | no |
+| repository | files, databases, remote APIs (`go-postgres-conventions` from `go-postgres-starter` for PostgreSQL, `go-mongodb-conventions` from `go-mongodb-starter` for MongoDB) | no |
 
 Commands hold no business logic, and services never see `*cobra.Command`, flags or Viper. Pass `cmd.Context()` down
 as the `context.Context`.
@@ -114,4 +114,5 @@ check is still failing.
 | Cobra API: hooks, `Args`, flags, completions, doc generation | `golang-spf13-cobra` |
 | Config files, environment variables, binding flags, `Unmarshal` | `golang-spf13-viper` |
 | SQL, pgx, sqlc, migrations, repositories | `go-postgres-conventions` (bundle `go-postgres-starter`) |
+| MongoDB documents, queries, indexes, migrations, repositories | `go-mongodb-conventions` (bundle `go-mongodb-starter`) |
 | Everything else: naming, errors, tests, linting, security, concurrency | see the routing table of `go-conventions` |

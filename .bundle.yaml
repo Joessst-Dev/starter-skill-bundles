@@ -579,3 +579,38 @@ bundles:
       - name: angular-three
         url: benjilegnard/skills
         path: skills/angular-three
+  - name: go-mongodb-starter
+    description: Extends go-starter for MongoDB with the official Go driver v2 and golang-migrate
+    extends:
+      - go-starter
+    skills:
+      - name: go-mongodb-conventions
+        path: skills/go-mongodb-conventions
+      - name: mongodb-schema-design
+        url: mongodb/agent-skills
+        path: skills/mongodb-schema-design
+      - name: mongodb-query-optimizer
+        url: mongodb/agent-skills
+        path: skills/mongodb-query-optimizer
+      - name: mongodb-connection
+        url: mongodb/agent-skills
+        path: skills/mongodb-connection
+  - name: spring-boot-mongodb-starter
+    description: Extends spring-boot-starter for MongoDB with Spring Data MongoDB and Liquibase
+    extends:
+      - spring-boot-starter
+    skills:
+      - name: spring-boot-mongodb-conventions
+        path: skills/spring-boot-mongodb-conventions
+      - name: 315-frameworks-spring-mongodb
+        url: jabrena/plinth
+        path: skills/315-frameworks-spring-mongodb
+      - name: mongodb-schema-design
+        url: mongodb/agent-skills
+        path: skills/mongodb-schema-design
+      - name: mongodb-query-optimizer
+        url: mongodb/agent-skills
+        path: skills/mongodb-query-optimizer
+      - name: mongodb-connection
+        url: mongodb/agent-skills
+        path: skills/mongodb-connection
