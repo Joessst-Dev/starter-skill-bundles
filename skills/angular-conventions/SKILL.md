@@ -1,7 +1,7 @@
 ---
 name: angular-conventions
 description: 'House conventions for Angular apps: signals for reactivity, OnPush on every component, zoneless change detection, functional APIs instead of decorators, Nx workspace layering, NgRx only for complex state, project defaults, the definition of done and which bundled skill to load. Builds on typescript-conventions. Use when writing, reviewing or testing Angular components, services, stores, routes or tests, or starting a new Angular app or Nx workspace.'
-version: 0.1.0
+version: 0.2.0
 ---
 
 # Angular conventions
@@ -211,5 +211,6 @@ which check is still failing.
 | Projects, targets, the project graph, a failing Nx task | `nx-workspace` |
 | Adding an `@nx/*` plugin | `nx-plugins` |
 | Tags, module boundaries, caching configuration | `nx-workspace-patterns` |
+| 3D scenes with Angular Three (NGT) and soba | `angular-threejs-conventions` (bundle `angular-threejs-starter`) |
 | UI design, Tailwind CSS, accessibility, screenshots | `frontend-design-conventions` (bundle `frontend-design-starter`) |
 | Everything else: TypeScript types, Vitest patterns | see the routing table of `typescript-conventions` |

@@ -475,3 +475,107 @@ bundles:
       - name: nx-plugins
         url: nrwl/nx-ai-agents-config
         path: generated/.agents/skills/nx-plugins
+  - name: threejs-starter
+    description: Extends typescript-starter for three.js 3D scenes (WebGL and WebGPU, glTF assets, shaders, physics, XR)
+    extends:
+      - typescript-starter
+    skills:
+      - name: threejs-conventions
+        path: skills/threejs-conventions
+      - name: threejs-web
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-web
+      - name: threejs-scene
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-scene
+      - name: threejs-geometry
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-geometry
+      - name: threejs-materials
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-materials
+      - name: threejs-lighting
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-lighting
+      - name: threejs-shaders
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-shaders
+      - name: threejs-webgpu
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-webgpu
+      - name: threejs-assets
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-assets
+      - name: threejs-animation
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-animation
+      - name: threejs-interaction
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-interaction
+      - name: threejs-html
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-html
+      - name: threejs-postprocessing
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-postprocessing
+      - name: threejs-particles
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-particles
+      - name: threejs-physics
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-physics
+      - name: threejs-performance
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-performance
+      - name: threejs-debugging
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-debugging
+      - name: threejs-testing
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-testing
+      - name: threejs-accessibility
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-accessibility
+      - name: threejs-audio
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-audio
+      - name: threejs-xr
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-xr
+      - name: threejs-game
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-game
+      - name: threejs-product-viewer
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-product-viewer
+      - name: threejs-spatial-data
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-spatial-data
+      - name: threejs-deployment
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-deployment
+      - name: threejs-upgrade
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-upgrade
+  - name: react-threejs-starter
+    description: Extends react-starter and threejs-starter for 3D scenes with React Three Fiber and drei
+    extends:
+      - react-starter
+      - threejs-starter
+    skills:
+      - name: react-threejs-conventions
+        path: skills/react-threejs-conventions
+      - name: threejs-r3f
+        url: cesartevisual/threejs-skills
+        path: skills/threejs-r3f
+  - name: angular-threejs-starter
+    description: Extends angular-starter and threejs-starter for 3D scenes with Angular Three (NGT) and soba
+    extends:
+      - angular-starter
+      - threejs-starter
+    skills:
+      - name: angular-threejs-conventions
+        path: skills/angular-threejs-conventions
+      - name: angular-three
+        url: benjilegnard/skills
+        path: skills/angular-three

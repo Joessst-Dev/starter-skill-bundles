@@ -20,13 +20,16 @@ fgk supports.
 | [`spring-boot-kafka-starter`](#spring-boot-kafka-starter) | Extends `spring-boot-starter`: Apache Kafka with Spring Kafka, Avro and Schema Registry |
 | [`angular-starter`](#angular-starter) | Extends `typescript-starter`: Angular apps with signals, OnPush, zoneless change detection, Nx and NgRx for complex state |
 | [`react-starter`](#react-starter) | Extends `typescript-starter`: React single-page apps with Vite, TanStack Router, TanStack Query, Nx and Zustand for complex state |
+| [`threejs-starter`](#threejs-starter) | Extends `typescript-starter`: three.js 3D scenes with WebGL or WebGPU, glTF assets, shaders, physics and XR |
+| [`react-threejs-starter`](#react-threejs-starter) | Extends `react-starter` and `threejs-starter`: 3D in React with React Three Fiber and drei |
+| [`angular-threejs-starter`](#angular-threejs-starter) | Extends `angular-starter` and `threejs-starter`: 3D in Angular with Angular Three (NGT) and soba |
 | [`frontend-design-starter`](#frontend-design-starter) | Standalone: frontend design with Tailwind CSS v4, accessibility and visual checks |
 | [`google-cloud-starter`](#google-cloud-starter) | Standalone: Google Cloud with gcloud, IAM, Cloud Run, Cloud Build, GKE, observability and data services |
 | [`feature-planning-starter`](#feature-planning-starter) | Standalone: feature planning and requirements engineering with specs, acceptance criteria, implementation plans, a domain glossary and ADRs |
 
 The framework and database bundles extend the bundle they build on: they list only the skills of a framework or a
 database and inherit the rest, so one install sets up the whole stack. `spring-boot-postgres-starter` and
-`spring-boot-kafka-starter` bring `spring-boot-starter` and `java-starter` with them, and `go-htmx-starter` brings `go-webapi-starter` and `go-starter`. Inheritance needs faehigkeiten 0.7.0 or later.
+`spring-boot-kafka-starter` bring `spring-boot-starter` and `java-starter` with them, and `go-htmx-starter` brings `go-webapi-starter` and `go-starter`. The three.js wrappers extend two bundles each: `react-threejs-starter` brings `react-starter`, `threejs-starter` and `typescript-starter`, and `angular-threejs-starter` the same with `angular-starter`. Inheritance needs faehigkeiten 0.7.0 or later.
 `frontend-design-starter`, `google-cloud-starter` and `feature-planning-starter` stand alone: they are not tied to a
 language, so install them next to any of the others.
 
@@ -44,6 +47,11 @@ flowchart BT
     typescriptStarter["typescript-starter"]
     angular["angular-starter"] --> typescriptStarter
     react["react-starter"] --> typescriptStarter
+    threejs["threejs-starter"] --> typescriptStarter
+    reactThreejs["react-threejs-starter"] --> react
+    reactThreejs --> threejs
+    angularThreejs["angular-threejs-starter"] --> angular
+    angularThreejs --> threejs
     terraformStarter["terraform-starter"]
     frontendDesign["frontend-design-starter"]
     googleCloud["google-cloud-starter"]
@@ -84,6 +92,16 @@ fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p 
 fgk bundle install Joessst-Dev/starter-skill-bundles#react-starter -p ~/code/new-spa
 fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-spa
 
+# a 3D product viewer in React: typescript-starter, react-starter, threejs-starter and React Three Fiber in one step
+fgk bundle install Joessst-Dev/starter-skill-bundles#react-threejs-starter -p ~/code/new-viewer -t hash
+fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-viewer
+
+# the same in Angular, with Angular Three
+fgk bundle install Joessst-Dev/starter-skill-bundles#angular-threejs-starter -p ~/code/new-viewer -t hash
+
+# plain three.js without a framework
+fgk bundle install Joessst-Dev/starter-skill-bundles#threejs-starter -p ~/code/new-scene -t hash
+
 # a server-rendered Go web app with templ and htmx, styled with Tailwind: go-starter, Fiber, templ/htmx and the design bundle
 fgk bundle install Joessst-Dev/starter-skill-bundles#go-htmx-starter -p ~/code/new-site
 fgk bundle install Joessst-Dev/starter-skill-bundles#frontend-design-starter -p ~/code/new-site
@@ -109,9 +127,9 @@ installed by installing the bundle again.
 
 Skills that declare a version (`samber/cc-skills-golang`, `supabase/agent-skills`, `jabrena/plinth`, `angular/skills`,
 `vercel-labs/agent-skills`, `Jeffallan/claude-skills`, `confluentinc/agent-skills`, `antonbabenko/terraform-skill`, the `hashicorp/agent-skills` ones except
-`terraform-style-guide`, `google/skills`, and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
+`terraform-style-guide`, `google/skills`, `benjilegnard/skills`, and the conventions skills here) are tracked by version. The Ginkgo, `github/awesome-copilot` (the Java and Spring
 ones), `wshobson/agents` (`postgresql-table-design`, the design, TypeScript, React, Nx and Terraform skills), `terraform-style-guide`, `anthropics/skills`,
-`nrwl/nx-ai-agents-config`, `TanStack/router`, `danielsogl/skills` and `gopherguides/gopher-ai` (`htmx`, `templui`) skills declare none, so fgk installs them **untracked** unless told
+`nrwl/nx-ai-agents-config`, `TanStack/router`, `danielsogl/skills`, `cesartevisual/threejs-skills` and `gopherguides/gopher-ai` (`htmx`, `templui`) skills declare none, so fgk installs them **untracked** unless told
 otherwise. To get updates for them too, track them by content hash:
 
 ```sh
@@ -326,6 +344,54 @@ rules, install [`frontend-design-starter`](#frontend-design-starter) next to it.
 > Vite single-page app with Zustand. Nx is the recommended workspace, and the Nx skills are the same as in
 > `angular-starter`; `react-conventions` gives the commands that create a workspace without React Router.
 
+## threejs-starter
+
+Extends [`typescript-starter`](#typescript-starter) and installs all its skills, plus the ones below. For React or
+Angular, install [`react-threejs-starter`](#react-threejs-starter) or [`angular-threejs-starter`](#angular-threejs-starter)
+instead; they include this bundle.
+
+| Skill | Source |
+|-------|--------|
+| `threejs-conventions`: three.js rules (scene shape with a stage, object factories, per-frame systems, assets and a three.js-free model, one owner that disposes every GPU resource, no allocation in the frame loop, one render loop with `Timer` and `ResizeObserver`, a clamped pixel ratio, on-demand rendering for static scenes, colour management, instancing, glTF with meshopt and KTX2 through gltf-transform and decoders served by the app, `WebGLRenderer` by default and `WebGPURenderer` on purpose, Playwright screenshots per revision and backend, definition of done, skill routing); builds on `typescript-conventions` | [this repository](skills/threejs-conventions/SKILL.md) |
+| `threejs-web` (entry point and routing), `threejs-scene`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-webgpu`, `threejs-assets`, `threejs-animation`, `threejs-interaction`, `threejs-html`, `threejs-postprocessing`, `threejs-particles`, `threejs-physics`, `threejs-performance`, `threejs-debugging`, `threejs-testing`, `threejs-accessibility`, `threejs-audio`, `threejs-xr`, `threejs-game`, `threejs-product-viewer`, `threejs-spatial-data`, `threejs-deployment`, `threejs-upgrade` | [cesartevisual/threejs-skills](https://github.com/cesartevisual/threejs-skills) |
+
+> **Note:** The `cesartevisual/threejs-skills` skills declare no version; install the bundle with `-t hash` to get their
+> updates. They follow three.js releases closely (r185 to r187 at the time of writing) and tell the agent to check the
+> installed revision first. Their `threejs-*` names are the same as those of `CloudAI-X/threejs-skills`; do not install
+> both into one project. `threejs-html` also covers Next.js and SSR; the conventions decide for Vite apps.
+> `threejs-geometry` offers an optional guide for the third-party `forma-3d` modelling CLI; `threejs-conventions` uses
+> it only when a project already has that tool. `threejs-r3f` from the same repository is in `react-threejs-starter`.
+
+## react-threejs-starter
+
+Extends [`react-starter`](#react-starter) and [`threejs-starter`](#threejs-starter), and so `typescript-starter`, and
+installs all their skills, plus the ones below. For the design rules, install
+[`frontend-design-starter`](#frontend-design-starter) next to it.
+
+| Skill | Source |
+|-------|--------|
+| `react-threejs-conventions`: React Three Fiber rules (the `<Canvas>` in a feature component, scene components in ui, asset hooks with preloading in data-access, refs mutated in `useFrame` instead of state, Zustand read transiently for scene state shared with the HTML UI, stable `args`, Suspense and error boundaries for models, cloning cached models, `frameloop="demand"` with `invalidate()`, drei before hand-rolled helpers, Fiber 9 with `WebGLRenderer` by default, `@react-three/eslint-plugin`, `@react-three/test-renderer`, definition of done, skill routing); builds on `react-conventions` and `threejs-conventions` | [this repository](skills/react-threejs-conventions/SKILL.md) |
+| `threejs-r3f` | [cesartevisual/threejs-skills](https://github.com/cesartevisual/threejs-skills) |
+
+> **Note:** `threejs-r3f` covers Fiber 9 and the Fiber 10 beta (WebGPU by default); `react-threejs-conventions` stays
+> on Fiber 9 unless the project asks for 10. It declares no version; install with `-t hash`.
+
+## angular-threejs-starter
+
+Extends [`angular-starter`](#angular-starter) and [`threejs-starter`](#threejs-starter), and so `typescript-starter`,
+and installs all their skills, plus the ones below. For the design rules, install
+[`frontend-design-starter`](#frontend-design-starter) next to it.
+
+| Skill | Source |
+|-------|--------|
+| `angular-threejs-conventions`: Angular Three rules (a thin `NgtCanvas` host with the scene projected through `*canvasContent`, scene components in ui with `CUSTOM_ELEMENTS_SCHEMA` and OnPush, a selective `extend()` catalogue, `beforeRender` mutating `viewChild` refs instead of writing signals per frame, asset functions on `gltfResource` in data-access, `[dispose]="null"` for shared resources, `'demand'` frameloop with `invalidate()`, soba before hand-rolled helpers, `angular-three-plugin` generators, definition of done, skill routing); builds on `angular-conventions` and `threejs-conventions` | [this repository](skills/angular-threejs-conventions/SKILL.md) |
+| `angular-three` | [benjilegnard/skills](https://github.com/benjilegnard/skills) |
+
+> **Note:** No official Angular Three skill exists yet; `angular-three` is a community skill for the NGT v4 API
+> (`beforeRender`, `injectStore`, `*Resource` loaders), with references for soba, postprocessing, physics and the
+> plugin. Its examples call `extend(THREE)` and mention both `gltfResource` and the deprecated `injectGLTF`;
+> `angular-threejs-conventions` decides for a selective `extend()` and `gltfResource`.
+
 ## frontend-design-starter
 
 A standalone bundle: it extends no other bundle and covers no language. Install it next to the bundle of the backend or
@@ -424,6 +490,6 @@ moves upstream is noticed.
 ## License
 
 The skills in this repository are licensed under [MIT](LICENSE). The external skills keep the licenses of their
-repositories (MIT, including `gopherguides/gopher-ai`, Apache-2.0 for `jabrena/plinth`, `anthropics/skills`,
+repositories (MIT, including `gopherguides/gopher-ai`, `cesartevisual/threejs-skills` and `benjilegnard/skills`, Apache-2.0 for `jabrena/plinth`, `anthropics/skills`,
 `antonbabenko/terraform-skill` and `google/skills`, and MPL-2.0 for `hashicorp/agent-skills`, at the time of writing;
 `fgk license <skill>` shows them).

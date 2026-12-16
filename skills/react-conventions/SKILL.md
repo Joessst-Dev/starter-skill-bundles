@@ -1,7 +1,7 @@
 ---
 name: react-conventions
 description: 'House conventions for React single-page apps built with Vite: function components, TanStack Query for all server state, TanStack Router file-based routes with loaders, Zustand only for complex shared client state, the React Compiler instead of manual memoization, Nx workspace layering, project defaults, the definition of done and which bundled skill to load. Builds on typescript-conventions. Use when writing, reviewing or testing React components, hooks, routes, queries, stores or tests, or starting a new React app or Nx workspace.'
-version: 0.1.0
+version: 0.2.0
 ---
 
 # React conventions
@@ -253,5 +253,6 @@ which check is still failing.
 | Projects, targets, the project graph, a failing Nx task | `nx-workspace` |
 | Adding an `@nx/*` plugin | `nx-plugins` |
 | Tags, module boundaries, caching configuration | `nx-workspace-patterns` |
+| 3D scenes with React Three Fiber and drei | `react-threejs-conventions` (bundle `react-threejs-starter`) |
 | UI design, Tailwind CSS, accessibility, screenshots | `frontend-design-conventions` (bundle `frontend-design-starter`) |
 | Everything else: TypeScript types, Vitest patterns | see the routing table of `typescript-conventions` |
